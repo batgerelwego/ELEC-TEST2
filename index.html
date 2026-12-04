@@ -1,0 +1,2027 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex">
+<title>S.ECM201 Электроник — Онлайн шалгалт | ШУТИС</title>
+<style>
+:root{
+  --blue:#12418c; --blue2:#1b56b3; --blue-l:#e8eff9; --or:#f08722; --or-d:#d4700f; --or-l:#fff3e4;
+  --ink:#14181f; --mut:#5d6878; --line:#dde3ec; --bg:#f1f4f9; --card:#fff;
+  --ok:#17794a; --bad:#c22f2f; --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif; background:var(--bg); color:var(--ink);
+  font-size:15.5px; line-height:1.55; -webkit-font-smoothing:antialiased;
+}
+#app{min-height:100vh}
+.mono{font-family:"Consolas","SF Mono",ui-monospace,monospace}
+h3{font-size:19px;margin:0 0 10px}
+h4{font-size:16px;margin:22px 0 8px;color:var(--blue)}
+a{color:var(--blue2)}
+
+/* ---------- Нэвтрэх / карт ---------- */
+.card{background:var(--card);max-width:860px;margin:34px auto;padding:30px 34px 28px;border-radius:var(--radius);
+  box-shadow:0 2px 4px rgba(16,30,60,.05),0 18px 44px rgba(16,30,60,.1);border-top:4px solid var(--or)}
+.card.narrow{max-width:480px}
+.brand{display:flex;gap:14px;align-items:center;margin-bottom:20px}
+.logo{background:var(--blue);color:#fff;font-weight:800;letter-spacing:.5px;padding:12px 13px;border-radius:11px;font-size:15px;flex:none}
+.logo.alt{background:var(--or)}
+.t1{font-weight:700;font-size:18px;line-height:1.25}
+.t2{color:var(--mut);font-size:13.5px}
+.topics{background:var(--blue-l);border-left:3px solid var(--blue2);padding:11px 14px;border-radius:8px;
+  font-size:13.5px;color:#1e3a66;margin-bottom:22px}
+.alert{background:#fdeaea;border-left:3px solid var(--bad);color:#8d2626;padding:11px 14px;border-radius:8px;font-size:13.5px;margin-bottom:18px}
+.lbl{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:14px 0 5px}
+.inp{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
+.inp:focus{outline:none;border-color:var(--blue2);box-shadow:0 0 0 3px rgba(27,86,179,.13)}
+.inp.big{font-size:19px;letter-spacing:1.5px;text-align:center;padding:14px;font-family:"Consolas",monospace;text-transform:uppercase}
+.inp.num{max-width:150px;text-align:center;font-size:18px;font-weight:600}
+.inp.grow{flex:1;min-width:140px}
+.err{color:var(--bad);font-size:13.5px;min-height:20px;margin:6px 0 2px;font-weight:600}
+.hint{color:var(--mut);font-size:12.8px;margin-top:7px;line-height:1.5}
+.meta{color:var(--mut);font-size:13px;text-align:center;margin-top:14px}
+.adminlink{text-align:center;margin-top:18px;padding-top:15px;border-top:1px solid var(--line);font-size:13.5px}
+a.small{font-size:13px;display:inline-block;margin-top:10px}
+
+/* ---------- Товч ---------- */
+.btn{font-family:inherit;font-size:14.5px;font-weight:600;padding:11px 18px;border-radius:10px;border:1.5px solid transparent;
+  cursor:pointer;background:#eef1f6;color:var(--ink);transition:.14s}
+.btn:hover{filter:brightness(.96)}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.primary:hover{background:var(--blue2)}
+.btn.ghost{background:#fff;border-color:var(--line);color:var(--blue)}
+.btn.danger{background:#fff;border-color:#f0c4c4;color:var(--bad)}
+.btn.wide{width:100%;margin-top:14px;padding:13px}
+.btn.sm{padding:8px 13px;font-size:13.5px}
+.btn.xs{padding:4px 9px;font-size:12px;border-radius:7px}
+.pill{background:var(--or-l);color:var(--or-d);font-weight:700;font-size:13px;padding:6px 13px;border-radius:999px;border:1px solid #f5d6ae;white-space:nowrap}
+
+/* ---------- Заавар ---------- */
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding-bottom:16px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.rules{margin:0 0 6px;padding-left:22px;font-size:14.5px}
+.rules li{margin-bottom:9px}
+.rules li.warn{background:var(--or-l);border-left:3px solid var(--or);padding:10px 12px;border-radius:8px;list-style-position:inside;margin-left:-22px;padding-left:14px}
+
+/* ---------- Шалгалтын толгой ---------- */
+.examwrap,.adminwrap{min-height:100vh}
+.bar{position:sticky;top:0;z-index:50;background:var(--blue);color:#fff;display:flex;justify-content:space-between;
+  align-items:center;gap:14px;padding:11px 20px;flex-wrap:wrap;box-shadow:0 2px 12px rgba(10,30,70,.22)}
+.bar .bl b{display:block;font-size:15px}
+.bar .bl span{font-size:12.5px;opacity:.8}
+.bar .br{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.15);padding:7px 12px;border-radius:9px;font-size:13px;white-space:nowrap}
+.chip b{font-size:14.5px}
+.chip.hot{background:var(--or);color:#fff;font-weight:600}
+.chip.clock{font-family:"Consolas",monospace;font-size:17px;font-weight:700;letter-spacing:.5px;min-width:78px;text-align:center}
+.chip.clock.low{background:var(--bad)}
+.body{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+
+/* ---------- Асуулт ---------- */
+.sec{margin:30px 0 14px}
+.sec:first-child{margin-top:6px}
+.sectag{display:inline-block;background:var(--blue);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:1.2px;padding:4px 11px;border-radius:6px}
+.sectitle{font-size:20px;font-weight:700;margin:9px 0 3px;display:flex;align-items:baseline;gap:11px;flex-wrap:wrap}
+.sectitle span{font-size:13px;font-weight:600;color:var(--or-d);background:var(--or-l);padding:3px 10px;border-radius:999px}
+.secsub{color:var(--mut);font-size:13.5px}
+.q{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:17px 19px;margin-bottom:13px}
+.qt{font-size:15.5px;font-weight:500;line-height:1.6;margin-bottom:12px;position:relative;padding-left:54px}
+.qt .no{position:absolute;left:0;top:2px;min-width:42px;text-align:center;
+  background:var(--blue-l);color:var(--blue);font-weight:700;font-size:13px;
+  padding:2px 8px;border-radius:7px;font-family:"Consolas",monospace}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opts.tfopts{flex-direction:row;gap:10px}
+.opts.tfopts .opt{flex:1}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 13px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;transition:.12s;background:#fcfdff}
+.opt:hover{border-color:#b9ccea;background:var(--blue-l)}
+.opt input{margin:3px 0 0;accent-color:var(--blue);width:17px;height:17px;flex:none}
+.opt span{font-size:14.8px;line-height:1.45}
+.opt em{font-style:normal;font-weight:700;color:var(--blue);margin-right:3px}
+.opt:has(input:checked){border-color:var(--blue2);background:var(--blue-l);box-shadow:0 0 0 2px rgba(27,86,179,.1)}
+.fx{font-family:"Consolas",monospace;font-size:19px;font-weight:600;background:#f7f9fc;border:1px dashed #c6d3e8;
+  border-radius:10px;padding:13px 16px;margin:4px 0 14px;color:var(--blue);letter-spacing:.3px}
+.numrow{display:flex;gap:10px;align-items:center}
+.unit{color:var(--mut);font-size:14px}
+
+/* ---------- Үнэний хүснэгт ---------- */
+.tt{border-collapse:collapse;margin:2px 0;font-family:"Consolas",monospace}
+.tt th,.tt td{border:1px solid var(--line);padding:5px 14px;text-align:center;font-size:14.5px}
+.tt th{background:var(--blue);color:#fff;font-size:13.5px}
+.tt td.in{background:#f7f9fc;color:var(--mut);width:52px}
+.tt td.pick{padding:4px 7px}
+.tt td.pick label{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:34px;margin:0 3px;
+  padding:4px 10px;border:1.5px solid var(--line);border-radius:7px;cursor:pointer;background:#fff}
+.tt td.pick label:hover{border-color:#b9ccea;background:var(--blue-l)}
+.tt td.pick label:has(input:checked){background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.tt td.pick label:has(input:focus-visible){box-shadow:0 0 0 3px rgba(27,86,179,.3)}
+.tt td.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;appearance:none}
+.tt.small th,.tt.small td{padding:3px 11px;font-size:13px}
+.endpad{margin-top:30px;text-align:center}
+
+/* ---------- Бодолтын зураг ---------- */
+.paperbox{background:var(--or-l);border:1px solid #f5d6ae;border-left:3px solid var(--or);border-radius:10px;
+  padding:12px 15px;margin-bottom:13px;font-size:14px;color:#6b4514;line-height:1.6}
+.q.photo{border-color:#f0c98a;background:#fffdf8}
+.req{color:var(--bad)}
+.phrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0 4px}
+.phrow label.btn{margin:0}
+.phlist{display:flex;gap:11px;flex-wrap:wrap;margin-top:11px}
+.phempty{color:var(--mut);font-size:13.5px;font-style:italic;padding:10px 0}
+.phitem{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;width:190px}
+.phitem img{width:100%;height:135px;object-fit:cover;display:block;background:#f1f4f9}
+.phmeta{font-size:11.8px;color:var(--mut);padding:6px 8px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.sl{font-size:12.5px;color:var(--mut);margin:-4px 0 12px}
+.sp.pend{color:var(--or-d)}
+.sp.pend b{color:var(--or-d)}
+.prov{color:var(--or-d);font-weight:700}
+
+/* ---------- Сервертэй холболт ---------- */
+.sendst{margin:14px auto;max-width:560px;font-size:14px;padding:11px 14px;border-radius:9px;
+  background:#f1f4f9;color:var(--mut);min-height:20px}
+.sendst:empty{display:none}
+.sendst.ok{background:#e4f5ec;color:var(--ok);font-weight:600}
+.sendst.bad{background:#fdeaea;color:var(--bad);font-weight:600}
+.sendst.warn{background:var(--or-l);color:var(--or-d)}
+.sendst .btn{margin-left:8px}
+.rc.dim2{opacity:.62}
+.syncbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  background:var(--blue-l);border:1px solid #c6d8f2;border-left:4px solid var(--blue2);
+  border-radius:11px;padding:12px 15px;margin:14px 0;font-size:13.8px;color:#1e3a66}
+.syncbar.off{background:var(--or-l);border-color:#f5d6ae;border-left-color:var(--or);color:#6b4514}
+.syncbar #syncmsg{flex:1;min-width:220px}
+.fold{margin:12px 0;border:1px solid var(--line);border-radius:10px;background:#fff}
+.fold summary{cursor:pointer;padding:10px 14px;font-size:13.5px;font-weight:600;color:var(--blue);user-select:none}
+.fold[open] summary{border-bottom:1px solid var(--line)}
+.fold .row{margin:12px 14px}
+.fold .err{margin:0 14px 10px}
+
+/* ---------- Бодолт шалгах ---------- */
+.gnav{position:sticky;top:53px;background:var(--bg);z-index:30;padding:10px 0;margin:0 0 4px}
+.gwrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
+.gphoto,.gkey{margin-bottom:0}
+.gimgs{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.gimg{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f7f9fc}
+.gimg img{width:100%;display:block;max-height:640px;object-fit:contain;background:#fff}
+.gimgbar{display:flex;gap:7px;padding:7px 9px;background:#f7f9fc;border-top:1px solid var(--line)}
+.modalback.imgview{padding:12px;cursor:zoom-out}
+.modalback.imgview img{max-width:100%;max-height:96vh;border-radius:8px;background:#fff}
+.gkey h4{margin-top:18px}
+.gkey h4:first-child{margin-top:0}
+.fx.small{font-size:16px;padding:9px 12px;margin:4px 0 10px}
+.row.tight{margin:9px 0;gap:6px}
+.inp.num.sm3{max-width:92px;font-size:15px;padding:7px}
+.gsum{background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:18px 0 12px}
+.gsum .sp{font-size:13.5px;padding:6px 0}
+.gsum .sp.tot{border-top:2px solid var(--blue);font-weight:700}
+.gsum .sp.tot b{color:var(--blue);font-size:17px}
+@media(max-width:1000px){.gwrap{grid-template-columns:1fr}.gnav{position:static}}
+
+/* ---------- Дууссан ---------- */
+.done{text-align:center;padding:10px 0}
+.tick{width:64px;height:64px;border-radius:50%;background:#e4f5ec;color:var(--ok);font-size:34px;line-height:64px;margin:0 auto 14px}
+.tick.bad{background:#fdeaea;color:var(--bad);font-size:28px}
+.note{background:var(--blue-l);border-radius:9px;padding:11px 14px;font-size:14px;margin:14px auto;max-width:560px;color:#1e3a66}
+.note.bad{background:#fdeaea;color:#8d2626}
+.score{margin:20px auto;max-width:420px}
+.score .big{font-size:52px;font-weight:800;color:var(--blue);line-height:1.1}
+.score .big small{font-size:21px;color:var(--mut);font-weight:600}
+.sp{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:8px 4px;font-size:14.5px}
+.sp span{color:var(--mut)}
+.sp b{color:var(--ink)}
+.rc{background:#f7f9fc;border:1px solid var(--line);border-radius:11px;padding:14px;margin:18px auto;max-width:560px}
+.rcl{font-size:12.5px;color:var(--mut);font-weight:600;margin-bottom:6px}
+.rcv{font-size:15px;font-weight:700;word-break:break-all;color:var(--blue);margin-bottom:9px;letter-spacing:.5px}
+.unlockbox{background:var(--or-l);border:1px solid #f5d6ae;border-radius:11px;padding:16px;margin:18px auto;max-width:460px;text-align:left}
+
+/* ---------- Админ ---------- */
+.tabs{display:flex;gap:3px;background:var(--blue2);padding:0 14px;overflow-x:auto;position:sticky;top:53px;z-index:40}
+.tab{background:transparent;border:none;color:#d3e0f4;font-family:inherit;font-size:13.5px;font-weight:600;
+  padding:11px 15px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tab:hover{color:#fff}
+.tab.on{color:#fff;border-bottom-color:var(--or)}
+.adminwrap .body{max-width:1240px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin-bottom:16px}
+.panel .p{font-size:14px;color:#3d4756;margin:6px 0 12px}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;margin-bottom:6px}
+.st{background:#fff;border:1px solid var(--line);border-left:4px solid var(--or);border-radius:11px;padding:13px 16px}
+.st span{display:block;font-size:12.5px;color:var(--mut);font-weight:600}
+.st b{font-size:27px;color:var(--blue);line-height:1.2}
+.st i{font-style:normal;color:var(--mut);font-size:13px}
+.tblwrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:11px}
+.grid{border-collapse:collapse;width:100%;font-size:13.5px}
+.grid th,.grid td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;white-space:nowrap}
+.grid th{background:var(--blue);color:#fff;font-size:12.5px;position:sticky;top:0}
+.grid th small{opacity:.7;font-weight:400}
+.grid tr:hover td{background:#f7f9fc}
+.grid tr.no td{color:#9aa5b4}
+.grid tr.lk td{background:#fff6f6}
+.grid tr.tot td{font-weight:700;background:var(--blue-l)}
+.grid td.dim{color:#aab3c0;font-style:italic}
+.grid td.sm2{font-size:12px}
+.bigcode{font-size:40px;font-weight:800;color:var(--blue);letter-spacing:5px;text-align:center;padding:16px;
+  background:var(--blue-l);border-radius:11px;margin:12px 0;min-height:76px;font-family:"Consolas",monospace}
+.frm{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin-bottom:18px}
+.frm label{font-size:13px;font-weight:600;color:var(--mut);display:block}
+.frm label .inp{margin-top:5px;font-weight:400;color:var(--ink)}
+.frm label.chk{display:flex;gap:9px;align-items:center;font-size:14px;color:var(--ink);font-weight:500}
+.frm hr{grid-column:1/-1;border:none;border-top:1px solid var(--line);margin:2px 0}
+.keylist{padding-left:24px;font-size:14px}
+.keylist li{margin-bottom:11px}
+.ka{display:inline-block;font-weight:700;font-size:13.5px;padding:3px 10px;border-radius:7px;margin-top:4px}
+.ka.y{background:#e4f5ec;color:var(--ok)}
+.ka.n{background:#fdeaea;color:var(--bad)}
+.ka i,.ke i{font-weight:400;color:#3d4756}
+.ke{font-size:13px;color:var(--mut);margin-top:3px}
+.keyp{background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin-bottom:11px;font-size:14px}
+.vargrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:11px}
+.vcard{border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.vh{background:var(--blue-l);color:var(--blue);font-weight:700;font-size:13.5px;padding:8px 12px;display:flex;justify-content:space-between}
+.vh span{background:var(--blue);color:#fff;border-radius:999px;padding:0 8px;font-size:12px}
+.vcard ul{margin:0;padding:9px 12px 11px 12px;list-style:none;font-size:12.8px}
+.vcard li{padding:2px 0;border-bottom:1px dotted #eef1f6}
+.vcard li .mono{color:var(--mut);margin-right:6px}
+.code{background:#101826;color:#d8e3f2;padding:14px 16px;border-radius:10px;font-family:"Consolas",monospace;
+  font-size:12.8px;overflow-x:auto;line-height:1.55}
+
+/* ---------- Модал / toast ---------- */
+.modalback{position:fixed;inset:0;background:rgba(12,22,42,.55);display:flex;align-items:center;justify-content:center;z-index:200;padding:20px;backdrop-filter:blur(2px)}
+.modal{background:#fff;border-radius:var(--radius);max-width:460px;width:100%;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.3);border-top:4px solid var(--or)}
+.modal h4{margin:0 0 10px;color:var(--blue);font-size:18px}
+.modal .mb{font-size:14.5px;line-height:1.6;color:#2c3542}
+.modal .mf{display:flex;gap:9px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;
+  padding:12px 20px;border-radius:10px;font-size:14px;z-index:300;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:.35s}
+.toast.out{opacity:0;transform:translateX(-50%) translateY(10px)}
+
+@media(max-width:620px){
+  .card{margin:0;border-radius:0;padding:22px 18px;min-height:100vh}
+  .bar{padding:9px 13px}
+  .opts.tfopts{flex-direction:column}
+  .score .big{font-size:42px}
+  .bigcode{font-size:30px;letter-spacing:3px}
+}
+@media print{
+  body{background:#fff}
+  .bar,.tabs,.row,.btn{display:none!important}
+  .panel{border:none;padding:0}
+  .keylist li{break-inside:avoid}
+}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ══════════════════════════════════════════════════════════════════════
+   ⚙️  БАГШИЙН ТОХИРГОО — ЗӨВХӨН ЭНЭ ХЭСГИЙГ ЗАСНА
+   ══════════════════════════════════════════════════════════════════════
+
+   Доорх хашилтын дотор Google Apps Script Web App-ийн хаягаа тавина.
+   Үүнгүйгээр оюутны хариулт зөвхөн тухайн оюутны браузерт үлдэх тул
+   та өөрийн компьютероос харж чадахгүй.
+
+   Хаяг нь ийм хэлбэртэй байна:
+       https://script.google.com/macros/s/AKfycbx…………/exec
+
+   Хаягийг хэрхэн авах нь: админ хэсгийн "Заавар" табыг үзнэ үү.
+   (Доорх мөр бол энэ файл дахь ганц засах ёстой мөр.)
+   ────────────────────────────────────────────────────────────────────── */
+
+const API = "https://script.google.com/macros/s/AKfycbz3RAfvkNeFjKZab42xT5tbL2kkv7RQ6Tv27a3_xYn3ZbJVOJV-Qi2kCeEYvnVIMyDQDw/exec";
+
+/* ══════════════════════════════════════════════════════════════════════
+   Эндээс доош бичигдсэн кодыг өөрчлөх шаардлагагүй.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ===== Оюутны нэрс (S.ECM201 Электроник, Лекц) ===== */
+const STUDENTS=[
+  {c:"B222760023",n:"Л.ГОМБО",s:"ГУУС"},
+  {c:"B222760024",n:"Н.ХОСБАЯР",s:"ГУУС"},
+  {c:"B232760004",n:"Б.ДӨЛГӨӨН",s:"ГУУС"},
+  {c:"B232760008",n:"С.БЭЛГҮДЭЙ",s:"ГУУС"},
+  {c:"B242180011",n:"П.ДОРЖЗОДОВ",s:"ЭХИС"},
+  {c:"B242180073",n:"Б.БАТЗОРИГ",s:"ЭХИС"},
+  {c:"B242190004",n:"М.ЗАНДАНШАТАР",s:"ЭХИС"},
+  {c:"B242190041",n:"П.ТӨГССАРУУЛ",s:"ЭХИС"},
+  {c:"B242190055",n:"Б.ДАГВАДОРЖ",s:"ЭХИС"},
+  {c:"B242190066",n:"Н.ӨСӨХ-ИРЭЭДҮЙ",s:"ЭХИС"},
+  {c:"B242190071",n:"Б.УУГАНБАЯР",s:"ЭХИС"},
+  {c:"B242760009",n:"О.ЦОГТСАЙХАН",s:"ГУУС"},
+  {c:"B252100006",n:"Б.МӨНХБААТАР",s:"ЭХИС"},
+  {c:"B252100016",n:"Д.БАЯРМАГНАЙ",s:"ЭХИС"},
+  {c:"B252100019",n:"М.АМАРХҮҮ",s:"ЭХИС"},
+  {c:"B252100021",n:"О.ЭНХЗАЯА",s:"ЭХИС"},
+  {c:"B252100025",n:"А.МӨНХБИЛИГ",s:"ЭХИС"},
+  {c:"B252100026",n:"У.МӨНХДОЛГОР",s:"ЭХИС"},
+  {c:"B252100029",n:"Э.ТЭМҮҮЛЭН",s:"ЭХИС"},
+  {c:"B252100033",n:"М.ГАН-ЭРДЭНЭ",s:"ЭХИС"},
+  {c:"B252100034",n:"Б.АМИРЛАН",s:"ЭХИС"},
+  {c:"B252100035",n:"Э.АНДХҮҮ",s:"ЭХИС"},
+  {c:"B252100045",n:"Г.ГАНТӨГС",s:"ЭХИС"},
+  {c:"B252100047",n:"Б.НЯМДЭЛГЭР",s:"ЭХИС"},
+  {c:"B252100048",n:"Н.АЗЖАРГАЛ",s:"ЭХИС"},
+  {c:"B252100050",n:"Д.ШАНЬХҮҮ",s:"ЭХИС"},
+  {c:"B252100052",n:"Э.АЛТАНЗУЛ",s:"ЭХИС"},
+  {c:"B252100062",n:"З.БАСАНЖАВ",s:"ЭХИС"},
+  {c:"B252100065",n:"Г.ӨСӨХБАЯР",s:"ЭХИС"},
+  {c:"B252100077",n:"Х.НАЦАГДОРЖ",s:"ЭХИС"},
+  {c:"B252100088",n:"Ц.АМГАЛАН",s:"ЭХИС"},
+  {c:"B252101006",n:"З.ДӨЛГӨӨН",s:"ЭХИС"},
+  {c:"B252101007",n:"О.ЭНХХҮСЛЭН",s:"ЭХИС"},
+  {c:"B252101010",n:"Б.СУМЪЯАБАЗАР",s:"ЭХИС"},
+  {c:"B252101014",n:"Ө.ЦАЦРАЛ",s:"ЭХИС"},
+  {c:"B252101015",n:"З.ЗАМИЛАН",s:"ЭХИС"},
+  {c:"B252101016",n:"Ц.БИЛГҮҮН",s:"ЭХИС"},
+  {c:"B252101017",n:"С.ХҮЛЭГ",s:"ЭХИС"},
+  {c:"B252101018",n:"Б.ЕСӨНБИЛЭГ",s:"ЭХИС"},
+  {c:"B252101024",n:"М.БАТМӨНХ",s:"ЭХИС"},
+  {c:"B252101026",n:"П.ХАТАНБААТАР",s:"ЭХИС"},
+  {c:"B252101027",n:"Ц.НАРАНГЭРЭЛ",s:"ЭХИС"},
+  {c:"B252101030",n:"Х.ЗАЯА",s:"ЭХИС"},
+  {c:"B252180002",n:"М.МӨНХСАРАН",s:"ЭХИС"},
+  {c:"B252180006",n:"Ц.БОЛОРТУЯА",s:"ЭХИС"},
+  {c:"B252180010",n:"Г.ГАНСУВД",s:"ЭХИС"},
+  {c:"B252180013",n:"Б.ДЭЛГЭРМӨРӨН",s:"ЭХИС"},
+  {c:"B252180055",n:"С.МАГСАРБАТ",s:"ЭХИС"},
+  {c:"B252180073",n:"Х.ЖАНБОЛОТ",s:"ЭХИС"},
+  {c:"B252180084",n:"А.ГАН-ЭРДЭНЭ",s:"ЭХИС"},
+  {c:"B252180085",n:"Г.ЧОЙЖИЛСҮРЭН",s:"ЭХИС"},
+  {c:"B252180102",n:"Г.ЭНЭРЭЛ",s:"ЭХИС"},
+  {c:"B252180103",n:"Б.ЭНХЖАРГАЛ",s:"ЭХИС"},
+  {c:"B252180110",n:"Ч.ДАШНЯМ",s:"ЭХИС"},
+  {c:"B252180117",n:"Г.АЗЖАРГАЛ",s:"ЭХИС"},
+  {c:"B252180120",n:"Б.РИМИД",s:"ЭХИС"},
+  {c:"B252180126",n:"Т.ДОРЖСАМБУУ",s:"ЭХИС"},
+  {c:"B252180134",n:"Г.МАРГАД-ЭРДЭНЭ",s:"ЭХИС"},
+  {c:"B252180143",n:"С.ЖАРХАНБЕК",s:"ЭХИС"},
+  {c:"B252180147",n:"О.ХАЛИУНАА",s:"ЭХИС"},
+  {c:"B252190013",n:"М.УРАНБИЛЭГ",s:"ЭХИС"},
+  {c:"B252190018",n:"Л.АНАР",s:"ЭХИС"},
+  {c:"B252190029",n:"Г.ДОРЖДАВГА",s:"ЭХИС"},
+  {c:"B252190061",n:"Г.ДАРХАНБААТАР",s:"ЭХИС"},
+  {c:"B252190071",n:"С.БАЛЖИННЯМ",s:"ЭХИС"},
+  {c:"B252190078",n:"Ү.ГАНСҮХ",s:"ЭХИС"},
+  {c:"B252760003",n:"Б.ДАВАА",s:"ГУУС"},
+  {c:"B252760007",n:"С.СОДБАЯР",s:"ГУУС"},
+  {c:"B252760009",n:"Б.БАТЖАРГАЛ",s:"ГУУС"},
+  {c:"B252760010",n:"Б.ЧУЛУУНЗАГД",s:"ГУУС"},
+  {c:"B252760012",n:"Б.ТӨГӨЛДӨР",s:"ГУУС"},
+  {c:"B252760013",n:"Д.БАЯРМАГНАЙ",s:"ГУУС"},
+  {c:"B252760016",n:"Б.БАТ-ОРГИЛ",s:"ГУУС"},
+  {c:"B252760025",n:"З.ХАШЧУЛУУН",s:"ГУУС"}
+];
+
+/* ===== Асуултын банк ===== */
+/* ============================================================
+   АСУУЛТЫН БАНК
+   5 сэдвийн блок × 10 асуулт = 50. Вариант v (0..9) блок бүрээс
+   v-дугаартай асуултыг авна -> вариантууд хооронд давхцахгүй.
+   Блок: A=MOS/MOSFET, B=CMOS, C=Логик gate, D=Бүлийн алгебр, E=Хавсарга
+   ============================================================ */
+
+/* ---------- ХЭСЭГ 1: ҮНЭН / ХУДАЛ (5 × 0.4 = 2.0 оноо) ---------- */
+const TF_BANK = [
+/* --- Блок A: MOS / MOSFET --- */
+[
+ {q:"n-сувагт баяжуулалтын (enhancement) MOSFET-д Gate–Source хүчдэл хаалтын хүчдлээс (threshold) их болоход сувгийн дамжуулалт үүснэ.", a:true,  e:"V_GS > V_T болоход оксидын давхаргын доор индукцлэгдсэн n-суваг үүсч Drain–Source хооронд гүйдэл урсана."},
+ {q:"MOSFET-ийн Gate электрод нь сувагтай шууд металл холбоотой байдаг.", a:false, e:"Gate нь сувгаас оксидын давхаргаар тусгаарлагдсан. Иймээс Gate-ийн оролтын эсэргүүцэл өндөр."},
+ {q:"MOSFET-ийн Gate-ээр урсах статик гүйдэл биполяр транзисторын баазын гүйдлээс их байдаг.", a:false, e:"Эсрэгээр — Gate тусгаарлагдсан тул статик гүйдэл пико–нано амперын зэрэгтэй, баазын гүйдлээс олон дахин бага."},
+ {q:"p-сувагт MOSFET-д үндсэн цэнэг зөөгч нь электрон байна.", a:false, e:"p-сувагт MOSFET-д цэнэг зөөгч нь хөндий (hole). Электрон бол n-сувагт MOSFET-ийн зөөгч."},
+ {q:"MOSFET нь хүчдлээр удирдагддаг, биполяр транзистор нь гүйдлээр удирдагддаг хэрэгсэл юм.", a:true,  e:"MOSFET-ийн гарцын гүйдлийг V_GS хүчдэл, биполярын гарцын гүйдлийг баазын гүйдэл удирдана."},
+ {q:"Drain–Source хүчдлийг нэмэгдүүлсээр байхад MOSFET ханалтын эрхэмд орж, Drain-ийн гүйдэл бараг тогтмол болно.", a:true,  e:"V_DS > V_GS − V_T болмогц суваг Drain талдаа агчиж, гүйдэл V_DS-ээс бараг хамаарахгүй болно."},
+ {q:"Хоосруулалтын (depletion) MOSFET-д Gate-ийн хүчдэл тэг байхад суваг байхгүй байдаг.", a:false, e:"Хоосруулалтын MOSFET-д суваг технологийн үед аль хэдийн үүсгэгдсэн тул V_GS = 0 үед ч гүйдэл урсана."},
+ {q:"Оксидын давхарга нимгэн болох тусам Gate-ийн багтаамж их болно.", a:true,  e:"C = εS/d тул давхаргын зузаан d багасахад багтаамж их болж, удирдах чадвар сайжирна."},
+ {q:"Хаалтын хүчдлээс бага Gate–Source хүчдэлд n-сувагт баяжуулалтын MOSFET хаалттай байна.", a:true,  e:"V_GS < V_T үед суваг үүсэхгүй тул транзистор хаалттай (гүйдэл бараг урсахгүй)."},
+ {q:"MOSFET-ийг түлхүүр хэлбэрээр хэрэглэхэд нээлттэй эрхэмд сувгийн эсэргүүцэл бага байх ёстой.", a:true,  e:"Нээлттэй түлхүүр нь шугаман (омын) эрхэмд ажиллаж R_DS(on) бага байх нь гарцын хүчдлийн унал ба чадлын хаягдлыг багасгана."}
+],
+/* --- Блок B: CMOS --- */
+[
+ {q:"CMOS инвертор нь нэг n-сувагт ба нэг p-сувагт MOSFET-ээс тогтоно.", a:true,  e:"p-сувагт транзистор VDD тал (pull-up), n-сувагт транзистор газардуулгын тал (pull-down) байна."},
+ {q:"CMOS логик схемийн статик эрхэмд (гарц тогтсон үед) гүйдэл бараг урсахгүй.", a:true,  e:"Pull-up, pull-down сүлжээнүүдээс зөвхөн нэг нь нээлттэй байх тул VDD-ээс газардуулга хүртэл тасралтгүй гүйдлийн зам үүсэхгүй."},
+ {q:"CMOS инверторын оролтод логик 0 өгөхөд p-сувагт транзистор хаалттай, n-сувагт транзистор нээлттэй болно.", a:false, e:"Эсрэгээр: оролт 0 үед p-сувагт нээлттэй, n-сувагт хаалттай болж гарц VDD (логик 1) болно."},
+ {q:"CMOS схемийн чадлын хэрэглээ ажиллагааны давтамж нэмэгдэхэд их болно.", a:true,  e:"Динамик чадал P ≈ C·V²·f тул давтамжтай шууд пропорциональ өснө."},
+ {q:"2 оролттой CMOS NAND gate 4 транзистороос тогтоно.", a:true,  e:"n оролттой CMOS gate 2n транзистортой: 2 оролттой NAND = 2 цувраа n-сувагт + 2 зэрэгцээ p-сувагт = 4."},
+ {q:"CMOS бүтцэд p-сувагт транзисторууд Source-оороо газардуулгад холбогддог.", a:false, e:"p-сувагт транзисторын Source нь VDD-д холбогдоно. Газардуулгад холбогддог нь n-сувагт транзисторын Source."},
+ {q:"CMOS gate-д pull-up ба pull-down сүлжээ хоёр нэгэн зэрэг нээлттэй байх нь хэвийн ажиллагаа юм.", a:false, e:"Хоёул нээлттэй бол VDD-ээс газардуулга хүртэл шууд гүйдэл урсаж (short) их чадал хаягдана. Хэвийн үед нэг нь л нээлттэй."},
+ {q:"CMOS gate-ийн гарцын логик функц нь pull-down сүлжээний функцийн урвуу байдаг.", a:true,  e:"Pull-down сүлжээ дамжуулахад гарц 0 болох тул гарц = (pull-down функц)'. Иймээс CMOS-ийн үндсэн gate-үүд урвуутай (NAND, NOR)."},
+ {q:"2 оролттой CMOS NOR gate-д p-сувагт хоёр транзистор зэрэгцээ холбогдоно.", a:false, e:"NOR-д p-сувагт транзисторууд цувраа, n-сувагт транзисторууд зэрэгцээ холбогдоно."},
+ {q:"CMOS технологи TTL технологитой харьцуулахад статик чадлын хэрэглээ бага.", a:true,  e:"CMOS-д тогтсон эрхэмд гүйдэл бараг урсахгүй тул статик чадал TTL-ээс олон дахин бага."}
+],
+/* --- Блок C: Логик gate --- */
+[
+ {q:"2 оролттой XOR gate-ийн гарц оролтууд тэнцүү үед 0 болно.", a:true,  e:"XOR = A⊕B нь оролтууд өөр үед 1, ижил үед 0. Иймээс 00 ба 11 мөрөнд гарц 0."},
+ {q:"NAND gate-ийн гарц зөвхөн бүх оролт 1 байхад 0 болно.", a:true,  e:"NAND = (A·B)'. Зөвхөн A=B=1 үед A·B=1 тул гарц 0, бусад бүх мөрөнд 1."},
+ {q:"NOR gate-ийн гарц ядаж нэг оролт 1 байхад 1 болно.", a:false, e:"NOR = (A+B)'. Ядаж нэг оролт 1 бол нийлбэр 1 болох тул гарц 0. Гарц 1 болох нь бүх оролт 0 үед л."},
+ {q:"XNOR gate-ийг оролтуудын тэнцүү эсэхийг шалгагч гэж тооцож болно.", a:true,  e:"XNOR = (A⊕B)' нь оролтууд ижил үед 1 буцаана. Иймээс тэнцүүг шалгах элементээр хэрэглэнэ."},
+ {q:"NOT gate хоёр ба түүнээс дээш оролттой байж болно.", a:false, e:"NOT (инвертор) нь зөвхөн нэг оролттой. Олон оролттой урвуу функцүүд бол NAND, NOR."},
+ {q:"Зөвхөн NAND gate хэрэглэж дурын логик функцийг биелүүлэх боломжтой.", a:true,  e:"NAND нь универсал gate — түүгээр NOT, AND, OR-ыг гаргаж дурын функцийг зохиож болно. NOR ч адил универсал."},
+ {q:"3 оролттой XOR gate-ийн гарц оролтуудын дундах нэгийн тоо сондгой үед 1 болно.", a:true,  e:"Олон оролттой XOR нь сондгойн шалгуур (odd parity) функц — 1-ийн тоо сондгой бол гарц 1."},
+ {q:"OR gate-ийн гарц бүх оролт 0 байхад 1 болно.", a:false, e:"OR-ын гарц бүх оролт 0 үед 0. Ядаж нэг оролт 1 болмогц гарц 1 болно."},
+ {q:"AND gate-ийг NAND gate ба инвертор хэрэглэж биелүүлж болно.", a:true,  e:"((A·B)')' = A·B. Иймээс NAND-ийн гарцыг урвуулбал AND болно."},
+ {q:"Буфер (buffer) gate оролтын логик төвшнийг урвуулж гаргана.", a:false, e:"Буфер төвшнийг хадгалж (гарц = оролт) зөвхөн гүйдэл дамжуулах чадварыг нэмэгдүүлнэ. Урвуулдаг нь инвертор."}
+],
+/* --- Блок D: Бүлийн алгебр --- */
+[
+ {q:"A + A·B = A (шингээх дүрэм) нь бүлийн алгебрт хүчинтэй.", a:true,  e:"A + A·B = A·(1 + B) = A·1 = A. Шингээх (absorption) дүрэм."},
+ {q:"(A·B)' = A' + B' (Де Морганы хууль) нь зөв бичигдсэн.", a:true,  e:"Үржвэрийн урвуу нь урвуугийн нийлбэртэй тэнцүү — Де Морганы нэгдүгээр хууль."},
+ {q:"A + A' = 0.", a:false, e:"A + A' = 1. Хувьсагч ба түүний урвуугийн нийлбэр үргэлж 1 (нэгтгэх дүрэм)."},
+ {q:"A·(B + C) = A·B + A·C нь хүчинтэй.", a:true,  e:"Тараах (distributive) дүрэм. Үржвэрийг нийлбэр дээр тараана."},
+ {q:"A + 1 = A.", a:false, e:"A + 1 = 1. Нийлбэрт 1 орвол гарц үргэлж 1 болно."},
+ {q:"A ⊕ A = 0.", a:true,  e:"Ижил хувьсагчуудын XOR нь үргэлж 0, учир нь оролтууд тэнцүү."},
+ {q:"(A + B)' = A' · B'.", a:true,  e:"Нийлбэрийн урвуу нь урвуугийн үржвэртэй тэнцүү — Де Морганы хоёрдугаар хууль."},
+ {q:"A · A = 2A.", a:false, e:"A · A = A (идемпотент дүрэм). Бүлийн алгебрт арифметик коэффициент гэж байхгүй."},
+ {q:"A ⊕ 1 = A'.", a:true,  e:"1-тэй XOR хийх нь урвуулахтай адил: 0⊕1=1, 1⊕1=0."},
+ {q:"A·(A + B) = A + B.", a:false, e:"A·(A+B) = A·A + A·B = A + A·B = A. Иймээс үр дүн нь A, A+B биш."}
+],
+/* --- Блок E: Хавсарга --- */
+[
+ {q:"n оролттой логик функцийн үнэний хүснэгтэд 2^n мөр байна.", a:true,  e:"Оролт бүр 0 эсвэл 1 гэсэн 2 утга авах тул бүх хослолын тоо 2^n."},
+ {q:"Минтермүүдийн нийлбэр хэлбэрийг SOP хэлбэр гэж нэрлэнэ.", a:true,  e:"SOP (sum of products) — үржвэрүүдийн нийлбэр, өөрөөр минтермүүдийн нийлбэр."},
+ {q:"Карногийн хүснэгтэд зэргэлдээ эсүүд зөвхөн нэг хувьсагчаараа зөрөх ёстой.", a:true,  e:"Иймээс мөр/баганын кодыг Грэйн код хэлбэрээр (00,01,11,10) бичиж, хөрш эсүүдийг нэгтгэхэд нэг хувьсагч хасагдана."},
+ {q:"2 оролттой XOR функцийг A'·B + A·B' хэлбэрээр бичиж болно.", a:true,  e:"Гарц 1 болох хоёр мөр нь A=0,B=1 ба A=1,B=0 тул минтермүүдийн нийлбэр A'B + AB' болно."},
+ {q:"CMOS инверторын гарцын хүчдэл оролтын хүчдэлтэй ижил фазтай байна.", a:false, e:"Инвертор нь урвуу хэрэгсэл — оролт их болоход гарц багасна, өөрөөр фаз 180° зөрнө."},
+ {q:"Логик gate-ийн саатлын хугацаа (propagation delay) гарцын багтаамжийн ачаалал их болоход багасна.", a:false, e:"Ачааллын багтаамж их бол цэнэглэх/цэнэг тавих хугацаа нэмэгдэж саатал ИХ болно."},
+ {q:"Хоёр инверторыг цувраа холбоход буфер болно.", a:true,  e:"Урвуугийн урвуу нь өөрөө: (A')' = A. Гарц оролттой ижил, гүйдэл дамжуулах чадвар сайжирна."},
+ {q:"CMOS NAND gate-ээр инвертор гаргахын тулд бүх оролтыг нийлүүлж холбоно.", a:true,  e:"(A·A)' = A'. Иймээс NAND-ийн оролтуудыг нэг цэгт холбовол NOT болно."},
+ {q:"Үнэний хүснэгт логик функцийг бүрэн тодорхойлж чаддаггүй.", a:false, e:"Үнэний хүснэгт бүх оролтын хослолд гарцыг зааж өгдөг тул функцийг бүрэн, цор ганц хэлбэрээр тодорхойлно."},
+ {q:"F = A'·B' функцийг 2 оролттой NOR gate-ээр биелүүлж болно.", a:true,  e:"Де Морганаар A'·B' = (A + B)' — энэ нь яг NOR gate-ийн функц."}
+]
+];
+
+/* ---------- ХЭСЭГ 2: СОНГОХ ТЕСТ (5 × 0.6 = 3.0 оноо) ---------- */
+const MC_BANK = [
+/* --- Блок A: MOS / MOSFET --- */
+[
+ {q:"n-сувагт баяжуулалтын MOSFET нээгдэх нөхцөл аль нь вэ?", o:["V_GS < V_T","V_GS > V_T","V_GS = 0","V_DS < 0"], a:1, e:"Gate–Source хүчдэл хаалтын хүчдлээс их болоход суваг индукцлэгдэж транзистор нээгдэнэ."},
+ {q:"MOSFET-ийн Gate-ийг сувгаас тусгаарладаг нь юу вэ?", o:["Металл давхарга","Оксидын давхарга","p-n шилжилт","Агаарын зай"], a:1, e:"SiO₂ оксидын давхарга Gate-ийг сувгаас тусгаарлаж, оролтын эсэргүүцлийг өндөр болгоно."},
+ {q:"MOSFET-ийн терминалуудыг зөв заасан хувилбар:", o:["Бааз, Эмиттер, Коллектор","Gate, Source, Drain","Анод, Катод, Тор","Оролт, Гарц, Нийт"], a:1, e:"MOSFET-ийн гурван үндсэн терминал нь Gate, Source, Drain (дөрөвдүгээр нь Substrate/Body)."},
+ {q:"Ханалтын эрхэмд Drain-ийн гүйдэл гол төлөв ямар хэмжигдэхүүнээс хамаарах вэ?", o:["V_DS","V_GS","Drain-ийн ачааллаас","Оксидын өнгөнөөс"], a:1, e:"Ханалтын эрхэмд I_D ≈ k(V_GS − V_T)² — V_DS-ээс бараг хамаарахгүй."},
+ {q:"MOSFET-ийг хүчдлээр удирдагддаг хэрэгсэл гэх шалтгаан:", o:["Gate-ийн гүйдэл их","Gate тусгаарлагдсан, удирдах нөлөө нь хүчдэл","Drain-ийн хүчдэл тогтмол","Source газардсан"], a:1, e:"Gate-ээр гүйдэл бараг урсахгүй; сувгийн дамжуулалтыг Gate-ийн хүчдэлээр үүсгэсэн электрон орон удирдана."},
+ {q:"p-сувагт MOSFET нээгдэхэд Gate-ийн хүчдэл Source-тэй харьцуулахад ямар байх вэ?", o:["Илүү эерэг","Илүү сөрөг","Тэнцүү","Ямар ч байж болно"], a:1, e:"p-сувагт MOSFET-д V_GS сөрөг болж хаалтын хүчдлийг давахад хөндийн суваг үүснэ."},
+ {q:"MOSFET-ийн шугаман (омын) эрхэмийг зөв тодорхойлсон нь:", o:["V_DS бага, суваг бүрэн үүссэн","V_DS их, суваг агчсан","V_GS < V_T","Gate тасарсан"], a:0, e:"V_DS < V_GS − V_T үед суваг бүх урттаа үүссэн тул транзистор удирдагддаг эсэргүүцэл шиг ажиллана."},
+ {q:"Оксидын давхарга нимгэрэхэд Gate-ийн багтаамж хэрхэн өөрчлөгдөх вэ?", o:["Багасна","Их болно","Өөрчлөгдөхгүй","Тэг болно"], a:1, e:"C = εS/d — зузаан d багасахад багтаамж их болно."},
+ {q:"MOSFET-ийн статик Gate гүйдлийн зэрэг ямар байх вэ?", o:["Амперын зэрэгтэй","Миллиамперын зэрэгтэй","Пико–нано амперын зэрэгтэй","V_DS-тэй тэнцүү"], a:2, e:"Gate оксидоор тусгаарлагдсан тул урсах нь зөвхөн маш бага гоожилтын гүйдэл."},
+ {q:"Хоосруулалтын (depletion) MOSFET-ийн онцлог аль нь вэ?", o:["V_GS = 0 үед суваг байхгүй","V_GS = 0 үед суваг аль хэдийн бий","Gate байхгүй","Зөвхөн p-n шилжилтээр ажиллана"], a:1, e:"Суваг технологийн үед үүсгэгдсэн тул V_GS = 0 үед гүйдэл урсаж, сөрөг V_GS-ээр сувгийг хоосруулна."}
+],
+/* --- Блок B: CMOS --- */
+[
+ {q:"CMOS инвертор хэдэн транзистороос тогтох вэ?", o:["1","2","3","4"], a:1, e:"Нэг p-сувагт (pull-up) ба нэг n-сувагт (pull-down) MOSFET — нийт 2."},
+ {q:"2 оролттой CMOS NAND gate хэдэн транзистортой вэ?", o:["2","4","6","8"], a:1, e:"n оролттой CMOS gate 2n транзистортой: 2·2 = 4."},
+ {q:"3 оролттой CMOS NOR gate хэдэн транзистортой вэ?", o:["4","6","8","12"], a:1, e:"2n = 2·3 = 6 (3 цувраа p-сувагт, 3 зэрэгцээ n-сувагт)."},
+ {q:"CMOS инверторын оролтод логик 1 өгөхөд ямар байдал үүсэх вэ?", o:["p нээлттэй, n хаалттай","p хаалттай, n нээлттэй","Хоёул нээлттэй","Хоёул хаалттай"], a:1, e:"Оролт 1 үед n-сувагт нээж гарцыг газардуулгад татна — гарц 0."},
+ {q:"CMOS-ийн динамик чадал хамгийн хүчтэй ямар хэмжигдэхүүнээс хамаарах вэ?", o:["Оролтын өнгөнөөс","Ажиллагааны давтамжаас","Транзисторын тооноос л","Температураас л"], a:1, e:"P ≈ C·V²·f — давтамж f-тэй шууд пропорциональ."},
+ {q:"CMOS NAND gate-д n-сувагт транзисторууд хэрхэн холбогдох вэ?", o:["Зэрэгцээ","Цувраа","Нэг нь л холбогдоно","Диодоор"], a:1, e:"NAND-д бүх оролт 1 үед л гарц 0 болох тул pull-down сүлжээ цувраа холболттой."},
+ {q:"CMOS NOR gate-д n-сувагт транзисторууд хэрхэн холбогдох вэ?", o:["Зэрэгцээ","Цувраа","Трансформатораар","Холбогдохгүй"], a:0, e:"Ядаж нэг оролт 1 болмогц гарц 0 болох тул pull-down сүлжээ зэрэгцээ холболттой."},
+ {q:"CMOS технологийн гол давуу тал нь:", o:["Их чадал зарцуулдаг","Статик чадлын хэрэглээ бага","Зөвхөн нэг төрлийн транзистор шаардана","Зөвхөн аналог схемд хэрэглэгдэнэ"], a:1, e:"Тогтсон эрхэмд VDD-ээс газардуулга хүртэл гүйдлийн зам байхгүй тул статик чадал бага."},
+ {q:"CMOS gate-ийн pull-up сүлжээг ямар транзистор бүрдүүлэх вэ?", o:["n-сувагт","p-сувагт","Биполяр","Диод"], a:1, e:"p-сувагт транзисторууд VDD талаас гарцыг логик 1 төвшинд татна."},
+ {q:"CMOS инверторын гарц VDD төвшинд хүрэхэд аль транзистор нээлттэй байх вэ?", o:["n-сувагт","p-сувагт","Хоёул","Аль нь ч биш"], a:1, e:"Оролт 0 үед p-сувагт нээж гарцыг VDD-д холбоно."}
+],
+/* --- Блок C: Логик gate --- */
+[
+ {q:"Оролтууд ижил үед гарц 1, өөр үед 0 болох gate аль нь вэ?", o:["XOR","XNOR","NAND","OR"], a:1, e:"XNOR = (A⊕B)' — тэнцүүг шалгагч gate."},
+ {q:"A = 1, B = 1 үед гарц 0 болох gate:", o:["AND","OR","NAND","XNOR"], a:2, e:"NAND = (A·B)' = (1·1)' = 0."},
+ {q:"Бүх оролт 0 үед гарц 1 болох gate:", o:["OR","AND","NOR","XOR"], a:2, e:"NOR = (A+B)' = (0+0)' = 1."},
+ {q:"A = 1, B = 0 үед XOR gate-ийн гарц ямар байх вэ?", o:["0","1","Тодорхойгүй","Өндөр эсэргүүцэлтэй"], a:1, e:"Оролтууд өөр тул A⊕B = 1."},
+ {q:"Универсал gate (дурын функцийг биелүүлэх боломжтой) аль нь вэ?", o:["AND","OR","NAND","XOR"], a:2, e:"NAND (мөн NOR) универсал — түүгээр NOT, AND, OR-ыг бүгдийг гаргана."},
+ {q:"NOT gate-ийн оролтын тоо хэд байх вэ?", o:["1","2","3","Дурын"], a:0, e:"Инвертор зөвхөн нэг оролттой."},
+ {q:"3 оролттой AND gate-ийн үнэний хүснэгтэд гарц 1 болох мөр хэд байх вэ?", o:["1","3","4","7"], a:0, e:"Зөвхөн A=B=C=1 мөрөнд гарц 1 — 8 мөрөөс 1."},
+ {q:"2 оролттой OR gate-ийн үнэний хүснэгтэд гарц 0 болох мөр хэд байх вэ?", o:["1","2","3","4"], a:0, e:"Зөвхөн A=0, B=0 мөрөнд гарц 0."},
+ {q:"XOR функцийг NOT, AND, OR-оор зөв бичсэн хувилбар:", o:["A·B + A'·B'","A'·B + A·B'","(A + B)'","A·B"], a:1, e:"Гарц 1 болох мөрүүдийн минтермүүд: A'B (01) ба AB' (10)."},
+ {q:"Хоёр инвертор цувраа холбогдсон схемийн гарц ямар байх вэ?", o:["Оролтын урвуу","Оролттой ижил","Үргэлж 1","Үргэлж 0"], a:1, e:"(A')' = A — буфер болно."}
+],
+/* --- Блок D: Бүлийн алгебр --- */
+[
+ {q:"A + A·B хураангуй хэлбэр нь:", o:["A","B","A·B","A + B"], a:0, e:"A + A·B = A(1 + B) = A — шингээх дүрэм."},
+ {q:"(A·B)' тэнцүү нь:", o:["A'·B'","A' + B'","A + B","(A + B)'"], a:1, e:"Де Морганы нэгдүгээр хууль."},
+ {q:"A·(A + B) хураангуй хэлбэр нь:", o:["A","B","A + B","A·B"], a:0, e:"A·A + A·B = A + A·B = A."},
+ {q:"A + A' тэнцүү нь:", o:["0","1","A","A'"], a:1, e:"Хувьсагч ба түүний урвуугийн нийлбэр үргэлж 1."},
+ {q:"A ⊕ 1 тэнцүү нь:", o:["A","A'","0","1"], a:1, e:"1-тэй XOR нь урвуулна."},
+ {q:"A · 1 тэнцүү нь:", o:["1","A","0","A'"], a:1, e:"1 нь үржүүлэхийн нэгж элемент."},
+ {q:"A + 0 тэнцүү нь:", o:["0","1","A","A'"], a:2, e:"0 нь нэмэхийн нэгж элемент."},
+ {q:"(A + B)' тэнцүү нь:", o:["A'·B'","A' + B'","A·B","A + B"], a:0, e:"Де Морганы хоёрдугаар хууль."},
+ {q:"A·(B + C) тараасан хэлбэр нь:", o:["A·B + A·C","A + B·C","(A + B)·C","A·B·C"], a:0, e:"Тараах дүрэм."},
+ {q:"A ⊕ A' тэнцүү нь:", o:["0","1","A","A'"], a:1, e:"Оролтууд үргэлж өөр тул XOR = 1."}
+],
+/* --- Блок E: Хавсарга --- */
+[
+ {q:"4 оролттой функцийн үнэний хүснэгтэд хэдэн мөр байх вэ?", o:["8","16","32","4"], a:1, e:"2^n = 2⁴ = 16."},
+ {q:"F = A'·B' функцийг биелүүлэх gate:", o:["NAND","NOR","XOR","AND"], a:1, e:"A'B' = (A + B)' — NOR gate."},
+ {q:"F = A' + B' функцийг биелүүлэх gate:", o:["NAND","NOR","XNOR","AND"], a:0, e:"A' + B' = (A·B)' — NAND gate."},
+ {q:"CMOS инвертороор биелэх логик функц:", o:["NOT","AND","OR","XOR"], a:0, e:"Инвертор нь NOT функцийг биелүүлнэ."},
+ {q:"NAND gate-ийн хоёр оролтыг нийлүүлж холбовол ямар функц гарах вэ?", o:["AND","NOT","OR","Буфер"], a:1, e:"(A·A)' = A'."},
+ {q:"NOR gate-ийн хоёр оролтыг нийлүүлж холбовол ямар функц гарах вэ?", o:["NOT","OR","AND","XOR"], a:0, e:"(A + A)' = A'."},
+ {q:"Минтермүүдийн нийлбэр хэлбэрийг хэрхэн нэрлэдэг вэ?", o:["POS","SOP","Канон үржвэр","NOR хэлбэр"], a:1, e:"SOP — sum of products, үржвэрүүдийн нийлбэр."},
+ {q:"Карногийн хүснэгтийн үндсэн зорилго:", o:["Хүчдэл тооцох","Логик функцийг хураангуйлах","Гүйдэл хэмжих","Транзистор сонгох"], a:1, e:"Хөрш эсүүдийг нэгтгэж хувьсагчдыг хасах замаар функцийг хураангуйлна."},
+ {q:"2 оролттой XOR функцийг биелүүлэхэд шаардагдах NAND gate-ийн хамгийн бага тоо:", o:["2","3","4","5"], a:2, e:"Стандарт схем нь 4 NAND gate-ээр XOR-ыг биелүүлнэ."},
+ {q:"2 оролттой XNOR-ийн үнэний хүснэгтэд гарц 1 болох мөр хэд байх вэ?", o:["1","2","3","4"], a:1, e:"Оролтууд ижил байх 00 ба 11 гэсэн 2 мөр."}
+]
+];
+
+/* ---------- ХЭСЭГ 3: БОДЛОГО (5.0 оноо) ----------
+   P1 = үнэний хүснэгт бөглөх (2.0, мөр тутамд хувь оноо)
+   P2 = хураангуйлах, бичгээр (1.5; үнэний хүснэгтээр тэнцүү эсэхийг шалгана)
+   P3 = тоон хариулт (1.5)
+   Вариант бүрт өөр өгөгдөл. Хариултыг програм үнэний хүснэгтээс өөрөө тооцно.
+--------------------------------------------------- */
+const PROB_BANK = [
+ { p1:{expr:"(A*B) + C'",      vars:["A","B","C"]},
+   p2:{expr:"A*B + A*B'",      target:1, hint:"Хариултаа A, B, C, +, *, ' тэмдгээр бичнэ. Жишээ: A*B' + C"},
+   p3:{q:"3 оролттой CMOS NAND gate хэдэн MOSFET-ээс тогтох вэ?", a:6, unit:"транзистор", e:"CMOS gate 2n транзистортой: 2·3 = 6."} },
+
+ { p1:{expr:"(A + B)' * C",    vars:["A","B","C"]},
+   p2:{expr:"A + A'*B",        target:2, hint:"Хариултаа A, B, C, +, *, ' тэмдгээр бичнэ. Жишээ: A*B' + C"},
+   p3:{q:"4 оролттой CMOS NOR gate хэдэн MOSFET-ээс тогтох вэ?", a:8, unit:"транзистор", e:"2n = 2·4 = 8."} },
+
+ { p1:{expr:"A ^ B ^ C",       vars:["A","B","C"]},
+   p2:{expr:"(A + B)*(A + B')",target:1, hint:"Хариултаа A, B, C, +, *, ' тэмдгээр бичнэ. Жишээ: A*B' + C"},
+   p3:{q:"Нэг CMOS инвертор ба нэг 2 оролттой CMOS NAND gate-тэй схемд нийт хэдэн MOSFET байх вэ?", a:6, unit:"транзистор", e:"Инвертор 2 + NAND 4 = 6."} },
+
+ { p1:{expr:"(A*B*C)'",        vars:["A","B","C"]},
+   p2:{expr:"A*B + A",         target:1, hint:"Хариултаа A, B, C, +, *, ' тэмдгээр бичнэ. Жишээ: A*B' + C"},
+   p3:{q:"F = (A·B + C)' функцийг нэг CMOS gate-ээр (complex gate) биелүүлэхэд хэдэн MOSFET шаардагдах вэ?", a:6, unit:"транзистор", e:"Оролт 3 тул 2n = 6: pull-down сүлжээнд A,B цувраа, тэдгээртэй C зэрэгцээ."} },
+
+ { p1:{expr:"A*B' + B*C",      vars:["A","B","C"]},
+   p2:{expr:"A'*B' + A'*B",    target:1, hint:"Хариултаа A, B, C, +, *, ' тэмдгээр бичнэ. Жишээ: A*B' + C"},
+   p3:{q:"3 оролттой XOR функцийн үнэний хүснэгтэд гарц 1 болох мөр хэд байх вэ?", a:4, unit:"мөр", e:"1-ийн тоо сондгой байх мөрүүд: 001, 010, 100, 111 — нийт 4."} },
+
+ { p1:{expr:"(A + B + C)'",    vars:["A","B","C"]},
+   p2:{expr:"A*(A' + B)",      target:2, hint:"Хариултаа A, B, C, +, *, ' тэмдгээр бичнэ. Жишээ: A*B' + C"},
+   p3:{q:"4 оролттой логик функцийн үнэний хүснэгтэд хэдэн мөр байх вэ?", a:16, unit:"мөр", e:"2^n = 2⁴ = 16."} },
+
+ { p1:{expr:"(A ^ B) * C'",    vars:["A","B","C"]},
+   p2:{expr:"(A + B)*(A + C)", target:3, hint:"Хариултаа A, B, C, +, *, ' тэмдгээр бичнэ. Жишээ: A*B' + C"},
+   p3:{q:"2 оролттой XNOR функцийн үнэний хүснэгтэд гарц 1 болох мөр хэд байх вэ?", a:2, unit:"мөр", e:"Оролтууд ижил байх 00 ба 11 гэсэн 2 мөр."} },
+
+ { p1:{expr:"A'*B + C",        vars:["A","B","C"]},
+   p2:{expr:"A*B*C + A*B*C'",  target:2, hint:"Хариултаа A, B, C, +, *, ' тэмдгээр бичнэ. Жишээ: A*B' + C"},
+   p3:{q:"5 оролттой CMOS NAND gate хэдэн MOSFET-ээс тогтох вэ?", a:10, unit:"транзистор", e:"2n = 2·5 = 10."} },
+
+ { p1:{expr:"(A*B)' + B*C",    vars:["A","B","C"]},
+   p2:{expr:"A + A*B + A*B*C", target:1, hint:"Хариултаа A, B, C, +, *, ' тэмдгээр бичнэ. Жишээ: A*B' + C"},
+   p3:{q:"3 оролттой AND функцийн үнэний хүснэгтэд гарц 0 болох мөр хэд байх вэ?", a:7, unit:"мөр", e:"8 мөрөөс зөвхөн 111 мөрөнд гарц 1 тул 0 болох нь 7 мөр."} },
+
+ { p1:{expr:"A ^ (B*C)",       vars:["A","B","C"]},
+   p2:{expr:"(A' + B)'",       target:2, hint:"Хариултаа A, B, C, +, *, ' тэмдгээр бичнэ. Жишээ: A*B' + C"},
+   p3:{q:"4 оролттой OR функцийн үнэний хүснэгтэд гарц 0 болох мөр хэд байх вэ?", a:1, unit:"мөр", e:"Зөвхөн бүх оролт 0 байх мөрөнд гарц 0 — 16 мөрөөс 1."} }
+];
+
+/* ===== Систем ===== */
+/* ============================================================
+   S.ECM201 ЭЛЕКТРОНИК — ОНЛАЙН ШАЛГАЛТЫН СИСТЕМ
+   ============================================================ */
+const APPV = 'secm201_exam_v1';
+const DEF_ADMIN = { user: 'M.EC21', pass: '0211' };
+const DEF_SET = { minutes: 40, maxSwitch: 4, allowUnlisted: false, showScore: true, needPhoto: true, maxPhotos: 3, sendPhoto: true };
+const SALT = 'ETC-ELEC-2026';
+/* Онооны жин. 3.1 ба 3.2-ыг оюутан цаасан дээр гараар бодож зургаар илгээдэг тул
+   багш гараар дүгнэнэ (MAN_MAX). Бусад нь автоматаар бодогдоно (AUTO_MAX). */
+const W_TF = 0.4, W_MC = 0.6, W_P1 = 2.0, W_P2 = 1.5, W_P3 = 1.5;
+const AUTO_MAX = 6.5, MAN_MAX = 3.5, GRAND = 10;
+const IMG_MAX_DIM = 1600, IMG_Q = 0.72;
+const P2_SHOW = ["A", "A + B", "A", "A", "A'", "A*B", "A + B*C", "A*B", "A", "A*B'"];
+
+/* ---------------- Утилит ---------------- */
+const $ = s => document.querySelector(s);
+const el = (t, c, h) => { const x = document.createElement(t); if (c) x.className = c; if (h !== undefined) x.innerHTML = h; return x; };
+const esc = s => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+function hashStr(s) { let h = 2166136261 >>> 0; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h >>> 0; }
+function rng(seed) { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+function shuffled(arr, seed) { const a = arr.slice(), r = rng(seed); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const pad2 = n => String(n).padStart(2, '0');
+const fmtTime = s => { s = Math.max(0, Math.round(s)); return pad2(Math.floor(s / 60)) + ':' + pad2(s % 60); };
+const nowStamp = () => { const d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()); };
+const r2 = n => Math.round(n * 100) / 100;
+
+/* ---------------- Бүлийн илэрхийллийн тайлагч ---------------- */
+function tokenize(src) {
+  const s = String(src).replace(/[·∧&⋅]/g, '*').replace(/[∨|]/g, '+').replace(/[⊕]/g, '^')
+    .replace(/[¬~]/g, '!').replace(/[’′`´]/g, "'").replace(/[¬]/g, '!');
+  const t = []; let i = 0;
+  while (i < s.length) {
+    const c = s[i];
+    if (/\s/.test(c)) { i++; continue; }
+    if (/[A-Da-d]/.test(c)) { t.push({ k: 'v', v: c.toUpperCase() }); i++; continue; }
+    if (/[01]/.test(c)) { t.push({ k: 'c', v: +c }); i++; continue; }
+    if ('+*^()!\''.indexOf(c) >= 0) { t.push({ k: c }); i++; continue; }
+    throw new Error('"' + c + '" тэмдэг зөвшөөрөгдөхгүй');
+  }
+  return t;
+}
+function parseBool(src) {
+  const t = tokenize(src); let p = 0;
+  const peek = () => t[p], eat = k => { if (t[p] && t[p].k === k) { p++; return true; } return false; };
+  function pAtom() {
+    const tk = peek();
+    if (!tk) throw new Error('илэрхийлэл дутуу');
+    if (tk.k === 'v') { p++; return { t: 'v', v: tk.v }; }
+    if (tk.k === 'c') { p++; return { t: 'c', v: tk.v }; }
+    if (tk.k === '(') { p++; const e = pOr(); if (!eat(')')) throw new Error('") " хаалт дутуу'); return e; }
+    if (tk.k === '!') { p++; return { t: 'not', a: pUn() }; }
+    throw new Error('"' + tk.k + '" тэмдэг энд байж болохгүй');
+  }
+  function pPost() { let n = pAtom(); while (peek() && peek().k === "'") { p++; n = { t: 'not', a: n }; } return n; }
+  function pUn() { if (peek() && peek().k === '!') { p++; return { t: 'not', a: pUn() }; } return pPost(); }
+  function pAnd() {
+    let n = pUn();
+    for (;;) {
+      if (peek() && peek().k === '*') { p++; n = { t: 'and', a: n, b: pUn() }; continue; }
+      const tk = peek();
+      if (tk && (tk.k === 'v' || tk.k === 'c' || tk.k === '(' || tk.k === '!')) { n = { t: 'and', a: n, b: pUn() }; continue; }
+      return n;
+    }
+  }
+  function pXor() { let n = pAnd(); while (peek() && peek().k === '^') { p++; n = { t: 'xor', a: n, b: pAnd() }; } return n; }
+  function pOr() { let n = pXor(); while (peek() && peek().k === '+') { p++; n = { t: 'xor2or', a: n, b: pXor() }; n.t = 'or'; } return n; }
+  const ast = pOr();
+  if (p < t.length) throw new Error('илэрхийлэл дууссаны дараа илүү тэмдэг байна');
+  return ast;
+}
+function evalBool(n, env) {
+  switch (n.t) {
+    case 'v': { const x = env[n.v]; if (x === undefined) throw new Error(n.v + ' хувьсагч тодорхойгүй'); return x ? 1 : 0; }
+    case 'c': return n.v ? 1 : 0;
+    case 'not': return evalBool(n.a, env) ? 0 : 1;
+    case 'and': return (evalBool(n.a, env) && evalBool(n.b, env)) ? 1 : 0;
+    case 'or': return (evalBool(n.a, env) || evalBool(n.b, env)) ? 1 : 0;
+    case 'xor': return (evalBool(n.a, env) ^ evalBool(n.b, env)) ? 1 : 0;
+  }
+  return 0;
+}
+function litCount(n) { if (!n) return 0; if (n.t === 'v') return 1; if (n.t === 'c') return 0; if (n.t === 'not') return litCount(n.a); return litCount(n.a) + litCount(n.b); }
+function varsOf(n, set) { set = set || new Set(); if (!n) return set; if (n.t === 'v') set.add(n.v); if (n.a) varsOf(n.a, set); if (n.b) varsOf(n.b, set); return set; }
+function truthRows(vars) { const n = vars.length, out = []; for (let i = 0; i < (1 << n); i++) { const env = {}; for (let k = 0; k < n; k++) env[vars[k]] = (i >> (n - 1 - k)) & 1; out.push(env); } return out; }
+function truthVector(expr, vars) { const ast = parseBool(expr); return truthRows(vars).map(e => evalBool(ast, e)); }
+function prettyExpr(s) {
+  return esc(s).replace(/\*/g, '·').replace(/\^/g, ' ⊕ ').replace(/'/g, "'").replace(/\s+/g, ' ').trim();
+}
+
+/* ---------------- Вариант хуваарилалт ---------------- */
+const VARIANT_MAP = (() => {
+  const codes = STUDENTS.map(s => s.c);
+  const order = shuffled(codes, hashStr('VARIANT' + SALT));
+  const m = {};
+  order.forEach((c, i) => { m[c] = i % 10; });
+  return m;
+})();
+const variantOf = code => (code in VARIANT_MAP) ? VARIANT_MAP[code] : (hashStr(code + SALT) % 10);
+const findStudent = code => STUDENTS.find(s => s.c.toUpperCase() === String(code).trim().toUpperCase()) || null;
+
+/* ---------------- Шалгалтын бүтээц ---------------- */
+function buildExam(code) {
+  const v = variantOf(code), seed = hashStr(code + '#' + SALT);
+  const tf = TF_BANK.map((blk, bi) => ({ ...blk[v], _id: 'TF' + bi + '_' + v }));
+  const mc = MC_BANK.map((blk, bi) => {
+    const q = blk[v], idx = shuffled([0, 1, 2, 3], seed + bi * 31 + 7);
+    return { q: q.q, e: q.e, _id: 'MC' + bi + '_' + v, opts: idx.map(i => q.o[i]), ansIdx: idx.indexOf(q.a) };
+  });
+  const pr = PROB_BANK[v];
+  const p1vec = truthVector(pr.p1.expr, pr.p1.vars);
+  return {
+    code, variant: v,
+    tf: shuffled(tf, seed + 101),
+    mc: shuffled(mc, seed + 202),
+    p1: { ...pr.p1, vec: p1vec, rows: truthRows(pr.p1.vars) },
+    p2: { ...pr.p2, show: P2_SHOW[v] },
+    p3: { ...pr.p3 }
+  };
+}
+
+/* ---------------- Дүгнэлт ---------------- */
+function gradeP2(exam, raw) {
+  const txt = String(raw || '').trim();
+  if (!txt) return { pts: 0, note: 'Хариулт бичигдээгүй' };
+  let ast;
+  try { ast = parseBool(txt); } catch (e) { return { pts: 0, note: 'Бичиглэлийн алдаа: ' + e.message }; }
+  const vars = Array.from(new Set([...varsOf(parseBool(exam.p2.expr)), ...varsOf(ast)])).sort();
+  let ok = true;
+  try {
+    const a = parseBool(exam.p2.expr);
+    for (const env of truthRows(vars)) { if (evalBool(a, env) !== evalBool(ast, env)) { ok = false; break; } }
+  } catch (e) { return { pts: 0, note: 'Шалгах үед алдаа' }; }
+  if (!ok) return { pts: 0, note: 'Эх функцтэй тэнцүү биш' };
+  const lc = litCount(ast);
+  if (lc <= exam.p2.target) return { pts: W_P2, note: 'Зөв бөгөөд хураангуй' };
+  return { pts: r2(W_P2 / 2), note: 'Тэнцүү боловч бүрэн хураангуйлаагүй (' + lc + ' гишүүн, байх ёстой ' + exam.p2.target + ')' };
+}
+/* Автомат дүгнэлт: Хэсэг 1, Хэсэг 2, бодлого 3.3. Бодлого 3.1, 3.2-ыг багш зургаар дүгнэнэ. */
+function gradeExam(exam, ans) {
+  let tfPts = 0, tfOk = 0;
+  exam.tf.forEach(q => { const a = ans.tf[q._id]; if (a !== undefined && a === q.a) { tfPts += W_TF; tfOk++; } });
+  let mcPts = 0, mcOk = 0;
+  exam.mc.forEach(q => { if (ans.mc[q._id] === q.ansIdx) { mcPts += W_MC; mcOk++; } });
+  const p3ok = String(ans.p3 || '').trim() !== '' && Number(ans.p3) === exam.p3.a;
+  const p3Pts = p3ok ? W_P3 : 0;
+  const part1 = r2(tfPts), part2 = r2(mcPts);
+  return {
+    part1, part2, p3auto: p3Pts, auto: r2(part1 + part2 + p3Pts),
+    detail: { tfOk, tfAll: exam.tf.length, mcOk, mcAll: exam.mc.length, p3ok }
+  };
+}
+/* Нийт дүн = авто + багшийн тавьсан 3.1, 3.2 */
+const recTotal = r => r2((r.auto || 0) + (r.m1 || 0) + (r.m2 || 0));
+const isGraded = r => r && r.m1 !== null && r.m1 !== undefined && r.m2 !== null && r.m2 !== undefined;
+
+/* ---------------- Хадгалалт ---------------- */
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(APPV + '_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(APPV + '_' + k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+  del(k) { try { localStorage.removeItem(APPV + '_' + k); } catch (e) {} }
+};
+/* Хадгалалт ажиллаж байгаа эсэх. Ажиллахгүй бол lock, хугацаа, хариулт хадгалагдахгүй
+   (зарим браузер file:// дээр localStorage-ийг хаадаг) — оюутанд анхааруулна. */
+const STORAGE_OK = (() => {
+  try { localStorage.setItem(APPV + '_t', '1'); const v = localStorage.getItem(APPV + '_t'); localStorage.removeItem(APPV + '_t'); return v === '1'; }
+  catch (e) { return false; }
+})();
+const getSet = () => ({ ...DEF_SET, ...LS.get('settings', {}) });
+const setSet = s => LS.set('settings', s);
+const getAdmin = () => ({ ...DEF_ADMIN, ...LS.get('admin', {}) });
+const getResults = () => LS.get('results', []);
+function pushResult(rec) {
+  const all = getResults();
+  all.push(rec); LS.set('results', all);
+  return rec;
+}
+/* ---------------- Зургийн хадгалалт (IndexedDB) ----------------
+   localStorage ердөө ~5 МБ тул бодолтын зургийг IndexedDB-д хадгална (хэдэн ГБ).
+   IndexedDB ажиллахгүй бол зургийг шууд татаж авахаар сольж ажиллана. */
+const IDB = (() => {
+  let dbp = null;
+  function open() {
+    if (dbp) return dbp;
+    dbp = new Promise(res => {
+      let done = false;
+      const fin = v => { if (!done) { done = true; res(v); } };
+      try {
+        const r = indexedDB.open(APPV, 1);
+        r.onupgradeneeded = () => { const d = r.result; if (!d.objectStoreNames.contains('img')) d.createObjectStore('img'); };
+        r.onsuccess = () => fin(r.result);
+        r.onerror = () => fin(null);
+        r.onblocked = () => fin(null);
+        setTimeout(() => fin(null), 4000);
+      } catch (e) { fin(null); }
+    });
+    return dbp;
+  }
+  /* Анхаар: get-ийн хувьд түлхүүр байхгүй бол req.result нь undefined байна.
+     Үүнийг "амжилттай" гэж үзэж болохгүй — дуудагч талд хоосон гэж мэдрэгдэх ёстой. */
+  const tx = (mode, fn) => open().then(d => d ? new Promise(res => {
+    try {
+      const t = d.transaction('img', mode);
+      const req = fn(t.objectStore('img'));
+      t.oncomplete = () => res(req ? req.result : null);
+      t.onerror = () => res(null);
+      t.onabort = () => res(null);
+    } catch (e) { res(null); }
+  }) : null);
+  return {
+    put: (k, v) => tx('readwrite', s => s.put(v, k)).then(r => r !== null && r !== undefined),
+    get: k => tx('readonly', s => s.get(k)).then(r => (r === undefined ? null : r)),
+    del: k => tx('readwrite', s => s.delete(k)),
+    keys: () => tx('readonly', s => s.getAllKeys()),
+    ok: () => open().then(d => !!d)
+  };
+})();
+let IDB_OK = false;
+IDB.ok().then(v => { IDB_OK = v; });
+
+/* Зургийг багасгаж JPEG болгоно (гар бичмэл уншигдахуйц 1600 px хангалттай) */
+function compressImage(file) {
+  return new Promise((res, rej) => {
+    if (!/^image\//.test(file.type) && !/\.(jpe?g|png|webp|gif|bmp)$/i.test(file.name))
+      return rej(new Error('Зөвхөн зураг оруулна уу'));
+    const fr = new FileReader();
+    fr.onerror = () => rej(new Error('Файл уншигдсангүй'));
+    fr.onload = () => {
+      const im = new Image();
+      im.onerror = () => rej(new Error('Зургийн хэлбэр танигдсангүй. iPhone-ы HEIC бол "Хамгийн нийцтэй/Most Compatible" тохиргоогоор JPEG болгоод дахин оруулна уу.'));
+      im.onload = () => {
+        let w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
+        const s = Math.min(1, IMG_MAX_DIM / Math.max(w, h));
+        w = Math.max(1, Math.round(w * s)); h = Math.max(1, Math.round(h * s));
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.drawImage(im, 0, 0, w, h);
+        let url = c.toDataURL('image/jpeg', IMG_Q);
+        if (url.length > 1200000) url = c.toDataURL('image/jpeg', 0.55);
+        res({ url, w, h, bytes: Math.round(url.length * 0.75) });
+      };
+      im.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+const photoKey = (code, i) => 'ph_' + String(code).toUpperCase() + '_' + i;
+function dlDataUrl(name, dataUrl) {
+  const a = el('a'); a.href = dataUrl; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+/* ---------------- Сервер (Google Apps Script) ----------------
+   GitHub Pages бол статик хостинг тул оюутан бүрийн өгөгдөл зөвхөн
+   тэдний браузерт үлддэг. Багш нэг дороос харахын тулд дунд сервер
+   хэрэгтэй. Хаяг тавиагүй бол систем офлайн горимоор (зөвхөн тухайн
+   браузерт хадгалах) ажиллана. */
+const apiUrl = () => String(LS.get('api', '') || (typeof API === 'string' ? API : '')).trim();
+const hasApi = () => !!apiUrl();
+let ADMIN_CRED = null;
+
+function fetchJSON(url, opt, ms) {
+  opt = opt || {};
+  let ctrl = null, timer = null;
+  try { ctrl = new AbortController(); opt.signal = ctrl.signal; } catch (e) {}
+  const guard = new Promise((_, rej) => { timer = setTimeout(() => { if (ctrl) ctrl.abort(); rej(new Error('Сервер хугацаандаа хариулсангүй')); }, ms || 25000); });
+  const run = fetch(url, opt).then(r => {
+    if (!r.ok) throw new Error('Сервер алдаа буцаалаа (' + r.status + ')');
+    return r.text();
+  }).then(txt => {
+    let j;
+    try { j = JSON.parse(txt); }
+    catch (e) { throw new Error(/<html/i.test(txt) ? 'Хаяг буруу эсвэл нэвтрэх эрх хаалттай байна' : 'Серверийн хариу уншигдсангүй'); }
+    if (j && j.ok === false) throw new Error(j.error || 'Серверийн алдаа');
+    return j;
+  });
+  return Promise.race([run, guard]).finally(() => clearTimeout(timer));
+}
+function apiGet(params, ms) {
+  const u = apiUrl();
+  if (!u) return Promise.reject(new Error('Серверийн хаяг тохируулаагүй'));
+  const q = Object.keys(params).map(k => encodeURIComponent(k) + '=' + encodeURIComponent(params[k])).join('&');
+  return fetchJSON(u + (u.indexOf('?') >= 0 ? '&' : '?') + q, { method: 'GET', redirect: 'follow' }, ms);
+}
+function apiPost(obj, ms) {
+  const u = apiUrl();
+  if (!u) return Promise.reject(new Error('Серверийн хаяг тохируулаагүй'));
+  /* text/plain — preflight (OPTIONS) үүсгэхгүй тул Apps Script-тэй зөрчилдөхгүй */
+  return fetchJSON(u, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(obj) }, ms);
+}
+async function imagesOf(rec) {
+  if (!getSet().sendPhoto) return [];
+  const out = [];
+  for (const k of (rec.photos || [])) { const u = PHOTOS[k] || await IDB.get(k); if (u) out.push(u); }
+  return out;
+}
+/* Оюутны хариултыг сервер рүү илгээх. Амжилтгүй бол дараа дахин оролдоно. */
+async function submitToServer(rec) {
+  if (!hasApi()) return { ok: false, reason: 'offline' };
+  const body = Object.assign({ action: 'submit' }, rec);
+  delete body.detail;
+  body.images = await imagesOf(rec);
+  for (let a = 0; a < 2; a++) {
+    try { await apiPost(body, 90000); return { ok: true }; }
+    catch (e) { if (a === 1) return { ok: false, error: e.message }; await new Promise(r => setTimeout(r, 2500)); }
+  }
+}
+const pendKey = r => r.code + '|' + r.ts;
+function markPending(rec) {
+  const p = LS.get('pending', []);
+  if (p.indexOf(pendKey(rec)) < 0) { p.push(pendKey(rec)); LS.set('pending', p); }
+}
+function clearPending(rec) { LS.set('pending', LS.get('pending', []).filter(x => x !== pendKey(rec))); }
+/* Илгээгдээгүй үлдсэн хариултуудыг дараагийн нээлтэд чимээгүй дахин илгээнэ */
+async function flushPending() {
+  if (!hasApi()) return 0;
+  const p = LS.get('pending', []); if (!p.length) return 0;
+  const all = getResults(); let n = 0;
+  for (const key of p.slice()) {
+    const rec = all.find(r => pendKey(r) === key);
+    if (!rec) { clearPending({ code: key.split('|')[0], ts: key.split('|')[1] }); continue; }
+    const res = await submitToServer(rec);
+    if (res.ok) { clearPending(rec); n++; }
+  }
+  return n;
+}
+/* Серверээс ирсэн бичилтүүдийг нэгтгэх (давхардуулахгүй) */
+function mergeResults(rows) {
+  if (!rows || !rows.length) return { added: 0, updated: 0 };
+  const all = getResults(); let added = 0, updated = 0;
+  const idx = {};
+  all.forEach((r, i) => { idx[pendKey(r)] = i; });
+  rows.forEach(r => {
+    const k = pendKey(r), i = idx[k];
+    if (i === undefined) {
+      r.photos = r.photos || []; r.via = r.via || 'сервер';
+      r.total = recTotal(r); all.push(r); idx[k] = all.length - 1; added++;
+    } else {
+      const cur = all[i]; let ch = false;
+      if (!isGraded(cur) && isGraded(r)) { cur.m1 = r.m1; cur.m2 = r.m2; ch = true; }
+      if (r.imgIds && r.imgIds.length && !(cur.imgIds || []).length) { cur.imgIds = r.imgIds; ch = true; }
+      if (ch) { cur.total = recTotal(cur); updated++; }
+    }
+  });
+  LS.set('results', all);
+  return { added, updated };
+}
+function syncResults() {
+  if (!ADMIN_CRED) return Promise.reject(new Error('Админаар нэвтрээгүй'));
+  return apiGet({ action: 'results', u: ADMIN_CRED.u, p: ADMIN_CRED.p }, 40000)
+    .then(j => mergeResults(j.rows || []));
+}
+function saveGradeToServer(rec, m1, m2) {
+  if (!hasApi() || !ADMIN_CRED) return Promise.resolve({ ok: false, reason: 'offline' });
+  return apiPost({ action: 'grade', u: ADMIN_CRED.u, p: ADMIN_CRED.p, code: rec.code, ts: rec.ts, m1, m2 }, 30000)
+    .then(() => ({ ok: true })).catch(e => ({ ok: false, error: e.message }));
+}
+/* Серверийн зургийг татаад дараагийн удаад хурдан гаргахаар хадгална */
+async function serverImage(id) {
+  const k = 'srv_' + id;
+  const c = PHOTOS[k] || await IDB.get(k);
+  if (c) { PHOTOS[k] = c; return c; }
+  const j = await apiGet({ action: 'img', id, u: ADMIN_CRED.u, p: ADMIN_CRED.p }, 40000);
+  if (j && j.data) { PHOTOS[k] = j.data; IDB.put(k, j.data); return j.data; }
+  return null;
+}
+
+const stKey = code => 'st_' + String(code).toUpperCase();
+const getState = code => LS.get(stKey(code), null);
+const setState = (code, s) => LS.set(stKey(code), s);
+
+/* ---------------- Код / тайлал ---------------- */
+function b64e(s) { return btoa(unescape(encodeURIComponent(s))); }
+function b64d(s) { return decodeURIComponent(escape(atob(s))); }
+function makeResultCode(rec) {
+  const raw = [rec.code, rec.variant, rec.part1, rec.part2, rec.p3auto, rec.auto, rec.switches, rec.status, rec.nPhoto || 0, rec.ts].join('|');
+  const sum = (hashStr(raw + SALT) % 1296).toString(36).toUpperCase().padStart(2, '0');
+  const b = b64e(raw + '|' + sum).replace(/=+$/, '');
+  return b.match(/.{1,5}/g).join('-');
+}
+function readResultCode(txt) {
+  const b = String(txt).replace(/[-\s]/g, '');
+  let raw;
+  try { raw = b64d(b + '==='.slice((b.length + 3) % 4)); } catch (e) { throw new Error('Код уншигдахгүй'); }
+  const parts = raw.split('|');
+  if (parts.length !== 11) throw new Error('Кодын бүтэц буруу');
+  const sum = parts.pop();
+  const body = parts.join('|');
+  if ((hashStr(body + SALT) % 1296).toString(36).toUpperCase().padStart(2, '0') !== sum) throw new Error('Шалгах тэмдэг таарахгүй — код засварласан байж магадгүй');
+  const s = findStudent(parts[0]);
+  return {
+    ts: parts[9], code: parts[0], name: s ? s.n : '?', school: s ? s.s : '', variant: +parts[1],
+    part1: +parts[2], part2: +parts[3], p3auto: +parts[4], auto: +parts[5], total: +parts[5],
+    m1: null, m2: null, switches: +parts[6], status: parts[7], nPhoto: +parts[8], photos: [], via: 'код'
+  };
+}
+const unlockCode = (code, nonce) => String(hashStr(String(code).toUpperCase() + ':' + nonce + ':' + SALT + ':UNLOCK') % 900000 + 100000);
+
+/* ---------------- Апп-ын төлөв ---------------- */
+let EX = null, ANS = null, ST = null, SCREEN = 'login', TICK = null, UNLOAD_AT = 0, LAST_SW = 0, ADMIN_OK = false;
+/* Хуудас хаагдах үеийн хуурамч тоолтыг зайлсхийх хугацаа (мс).
+   Тогтмол туг биш хугацаа хэрэглэсэн нь: хаалтыг болих эсвэл back/forward cache-ээс
+   буцаж ирэх замаар тоолуурыг бүрмөсөн унтраах цоорхойг хаана. */
+const UNLOAD_GRACE = 1200;
+
+function saveProgress() {
+  if (!EX || !ST) return;
+  ST.ans = ANS; ST.updated = Date.now();
+  setState(EX.code, ST);
+}
+
+/* ---------------- Экран: Нэвтрэх ---------------- */
+function screenLogin(msg) {
+  SCREEN = 'login'; stopTick();
+  const w = el('div', 'card narrow');
+  w.innerHTML = `
+    <div class="brand"><div class="logo">ШУТИС</div>
+      <div><div class="t1">Электроник — Онлайн шалгалт</div>
+      <div class="t2">S.ECM201 · ЭХИС, Цахилгаан техникийн тэнхим</div></div></div>
+    <div class="topics">Сэдэв: MOS ба CMOS бүтэц · MOSFET транзистор · Логик gate (AND, OR, NAND, NOR, XOR, XNOR, NOT) · Бүлийн алгебр</div>
+    ${STORAGE_OK ? '' : '<div class="alert">Анхаар: энэ браузерт өгөгдөл хадгалах боломжгүй байна. Хариулт, хугацаа, хяналт хадгалагдахгүй тул <b>Google Chrome</b> эсвэл <b>Microsoft Edge</b>-ээр нээнэ үү.</div>'}
+    <label class="lbl">Оюутны код</label>
+    <input id="code" class="inp big" placeholder="B2521000••" autocomplete="off" spellcheck="false">
+    <div id="lerr" class="err">${msg ? esc(msg) : ''}</div>
+    <button id="go" class="btn primary wide">Шалгалт руу орох</button>
+    <div class="meta">Нийт <b>10 оноо</b> · <b>${getSet().minutes}</b> минут · 10 вариантаас санамсаргүйгээр ноогдоно</div>
+    <div class="adminlink"><a href="#" id="alink">Багшийн (админ) хэсэг</a></div>`;
+  mount(w);
+  $('#alink').onclick = e => { e.preventDefault(); screenAdminLogin(); };
+  $('#go').onclick = doLogin;
+  $('#code').onkeydown = e => { if (e.key === 'Enter') doLogin(); };
+  $('#code').focus();
+}
+function doLogin() {
+  const code = $('#code').value.trim().toUpperCase();
+  if (!code) return ($('#lerr').textContent = 'Оюутны кодоо бичнэ үү.');
+  const stu = findStudent(code);
+  if (!stu && !getSet().allowUnlisted) return ($('#lerr').textContent = 'Энэ код нэрсийн санд байхгүй. Багштай холбогдоно уу.');
+  const name = stu ? stu.n : '(нэрсийн санд байхгүй)';
+  EX = buildExam(code);
+  ST = getState(code) || { code, name, school: stu ? stu.s : '', variant: EX.variant, started: null, endAt: null, switches: 0, unlocks: 0, locked: false, nonce: null, done: false, ans: null };
+  ST.name = name;
+  ANS = ST.ans || { tf: {}, mc: {}, p1: {}, p2: '', p3: '' };
+  if (ST.locked) return screenLocked();
+  if (ST.done) return screenDone(ST.lastResult, true);
+  screenIntro();
+}
+
+/* ---------------- Экран: Заавар ---------------- */
+function screenIntro() {
+  SCREEN = 'intro';
+  const s = getSet();
+  const w = el('div', 'card');
+  w.innerHTML = `
+    <div class="hd"><div><div class="t1">${esc(ST.name)}</div><div class="t2">${esc(EX.code)} · Вариант ${EX.variant + 1}</div></div>
+      <div class="pill">10 оноо</div></div>
+    <h3>Шалгалтын заавар</h3>
+    <ol class="rules">
+      <li><b>Хэсэг 1 — Үнэн/Худал:</b> 5 асуулт × 0.4 = <b>2.0 оноо</b></li>
+      <li><b>Хэсэг 2 — Сонгох тест:</b> 5 асуулт × 0.6 = <b>3.0 оноо</b></li>
+      <li><b>Хэсэг 3 — Бодлого (5.0 оноо):</b> 3.1 үнэний хүснэгт (2.0) ба 3.2 хураангуйлах (1.5)-ыг <b>цаасан дээр гараар бодож, зургийг оруулна</b> — багш шалгаж оноо тавина. 3.3 тоон хариултыг (1.5) шууд бичнэ.</li>
+      <li>Цаасан дээрээ <b>нэр, оюутны код, вариантын дугаараа</b> заавал бич.</li>
+      <li>Хугацаа <b>${s.minutes} минут</b>. Хугацаа дуусмагц хариулт автоматаар илгээгдэнэ.</li>
+      <li class="warn"><b>Цонх солилтын хяналт:</b> шалгалтын цонхноос гарах (өөр цонх/таб, програм, дэлгэц унтрах) үйлдэл бүрийг системд тоолно. <b>${s.maxSwitch} дахь удаад</b> шалгалт тухайн агшны оноогоор илгээгдэж <b>хаагдана (lock)</b>. Зөвхөн багш (админ) нээж чадна.</li>
+      <li>Хуудсыг сэргээх (refresh) нь хариултыг устгахгүй — хугацаа үргэлжилнэ.</li>
+    </ol>
+    <button id="start" class="btn primary wide">Шалгалтыг эхлүүлэх</button>
+    <div class="adminlink"><a href="#" id="back">← Буцах</a></div>`;
+  mount(w);
+  $('#back').onclick = e => { e.preventDefault(); EX = null; screenLogin(); };
+  $('#start').onclick = () => {
+    const s2 = getSet();
+    if (!ST.started) { ST.started = Date.now(); ST.endAt = ST.started + s2.minutes * 60000; }
+    saveProgress();
+    try { if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {}
+    screenExam();
+  };
+}
+
+/* ---------------- Экран: Шалгалт ---------------- */
+function screenExam() {
+  SCREEN = 'exam';
+  const s = getSet();
+  const w = el('div', 'examwrap');
+  w.innerHTML = `
+    <div class="bar">
+      <div class="bl"><b>${esc(ST.name)}</b><span>${esc(EX.code)} · Вариант ${EX.variant + 1}</span></div>
+      <div class="br">
+        <div class="chip" id="swchip">Цонх солилт: <b id="swn">${ST.switches}</b>/${s.maxSwitch}</div>
+        <div class="chip clock" id="clock">--:--</div>
+        <button id="fin" class="btn primary sm">Шалгалт дуусгах</button>
+      </div>
+    </div>
+    <div class="body" id="qbody"></div>`;
+  mount(w);
+  const b = $('#qbody');
+
+  /* Хэсэг 1 */
+  b.appendChild(secHead('ХЭСЭГ 1', 'Үнэн / Худал', '5 × 0.4 = 2.0 оноо', 'Дараах тодорхойлолтууд үнэн эсэхийг заана.'));
+  EX.tf.forEach((q, i) => {
+    const d = el('div', 'q');
+    d.innerHTML = `<div class="qt"><span class="no">1.${i + 1}</span>${esc(q.q)}</div>
+      <div class="opts tfopts">
+        <label class="opt"><input type="radio" name="${q._id}" value="1"><span>Үнэн</span></label>
+        <label class="opt"><input type="radio" name="${q._id}" value="0"><span>Худал</span></label>
+      </div>`;
+    d.querySelectorAll('input').forEach(inp => {
+      if (ANS.tf[q._id] !== undefined && String(+ANS.tf[q._id]) === inp.value) inp.checked = true;
+      inp.onchange = () => { ANS.tf[q._id] = inp.value === '1'; saveProgress(); };
+    });
+    b.appendChild(d);
+  });
+
+  /* Хэсэг 2 */
+  b.appendChild(secHead('ХЭСЭГ 2', 'Сонгох тест', '5 × 0.6 = 3.0 оноо', 'Зөв хувилбарыг нэгийг сонгоно.'));
+  EX.mc.forEach((q, i) => {
+    const d = el('div', 'q');
+    d.innerHTML = `<div class="qt"><span class="no">2.${i + 1}</span>${esc(q.q)}</div><div class="opts">` +
+      q.opts.map((o, j) => `<label class="opt"><input type="radio" name="${q._id}" value="${j}"><span><em>${'АБВГ'[j]}.</em> ${esc(o)}</span></label>`).join('') + `</div>`;
+    d.querySelectorAll('input').forEach(inp => {
+      if (String(ANS.mc[q._id]) === inp.value) inp.checked = true;
+      inp.onchange = () => { ANS.mc[q._id] = +inp.value; saveProgress(); };
+    });
+    b.appendChild(d);
+  });
+
+  /* Хэсэг 3 — цаасан дээр гараар бодож, бодолтын зургийг оруулна */
+  b.appendChild(secHead('ХЭСЭГ 3', 'Бодлого', '5.0 оноо', 'Энэ хэсгийг цаасан дээр ГАРААР бодно. Бодолтын зургаа доор оруулна.'));
+  b.appendChild(el('div', 'paperbox', `<b>Цаасан дээрээ эхлээд бич:</b> ${esc(ST.name)} · ${esc(EX.code)} · Вариант ${EX.variant + 1}
+    <br>Дараа нь 3.1 ба 3.2 бодлогыг алхам алхмаар бодож, эцсийн хариултаа тодоор тэмдэглэнэ.`));
+
+  const p1 = el('div', 'q');
+  p1.innerHTML = `<div class="qt"><span class="no">3.1</span>Дараах функцийн <b>үнэний хүснэгтийг цаасан дээрээ бүрэн байгуул</b> (${EX.p1.vars.join(', ')} баганатай, ${EX.p1.vec.length} мөр). <b>(2.0 оноо)</b></div>
+    <div class="fx">F = ${prettyExpr(EX.p1.expr)}</div>
+    <div class="hint">Багш бодолтын зургийг хараад оноо тавина.</div>`;
+  b.appendChild(p1);
+
+  const p2 = el('div', 'q');
+  p2.innerHTML = `<div class="qt"><span class="no">3.2</span>Дараах илэрхийллийг бүлийн алгебрийн дүрмээр <b>цаасан дээрээ хураангуйл</b>. Ашигласан дүрэм бүрээ бич. <b>(1.5 оноо)</b></div>
+    <div class="fx">F = ${prettyExpr(EX.p2.expr)}</div>
+    <div class="hint">Багш бодолтын зургийг хараад оноо тавина.</div>`;
+  b.appendChild(p2);
+
+  const p3 = el('div', 'q');
+  p3.innerHTML = `<div class="qt"><span class="no">3.3</span>${esc(EX.p3.q)} <b>(1.5 оноо)</b></div>
+    <div class="numrow"><input id="p3in" class="inp num" type="number" min="0" step="1" placeholder="0" autocomplete="off"><span class="unit">${esc(EX.p3.unit)}</span></div>
+    <div class="hint">Энэ хариултыг зөвхөн тоогоор энд бичнэ — програм шууд дүгнэнэ.</div>`;
+  b.appendChild(p3);
+  $('#p3in').value = ANS.p3 || '';
+  $('#p3in').oninput = e => { ANS.p3 = e.target.value; saveProgress(); };
+
+  /* Бодолтын зураг */
+  const ph = el('div', 'q photo');
+  ph.innerHTML = `<div class="qt"><span class="no">📷</span>Бодолтын зураг${s.needPhoto ? ' <b class="req">(заавал)</b>' : ''}</div>
+    <div class="hint">Цаасан дээрх бодолтоо гэрэл сайтай газар, бүтэн багтаахаар зурагт авч оруулна. Хамгийн ихдээ ${s.maxPhotos} зураг. Утаснаасаа авсан бол JPEG хэлбэрээр оруулна уу.</div>
+    <div class="phrow">
+      <label class="btn primary" for="phin">Зураг сонгох / авах</label>
+      <input id="phin" type="file" accept="image/*" capture="environment" multiple hidden>
+      <span id="phmsg" class="hint"></span>
+    </div>
+    <div id="phlist" class="phlist"></div>`;
+  b.appendChild(ph);
+  $('#phin').onchange = e => addPhotos(Array.from(e.target.files || []));
+  renderPhotos();
+
+  b.appendChild(el('div', 'endpad', `<button id="fin2" class="btn primary wide">Шалгалт дуусгаж, хариултыг илгээх</button>
+    <div class="meta">Илгээсний дараа хариултыг засах боломжгүй.</div>`));
+  $('#fin').onclick = $('#fin2').onclick = confirmFinish;
+  startTick();
+  updateSwChip();
+}
+function secHead(tag, title, pts, sub) {
+  return el('div', 'sec', `<div class="sectag">${tag}</div><div class="sectitle">${title}<span>${pts}</span></div><div class="secsub">${sub}</div>`);
+}
+function confirmFinish() {
+  const s = getSet();
+  if (s.needPhoto && photoCount() === 0) {
+    return modal('Бодолтын зураг дутуу',
+      'Хэсэг 3-ын бодолтын зураг ороогүй байна. Цаасан дээрх бодолтоо зурагт авч оруулаагүй бол <b>3.1 ба 3.2 бодлогын 3.5 оноо тооцогдохгүй.</b>',
+      [{ t: 'Зураг оруулах', c: 'primary', f: () => { const i = $('#phin'); if (i) i.click(); } },
+       { t: 'Зураггүй дуусгах', c: 'danger', f: () => finish('OK') }]);
+  }
+  const un = countUnanswered();
+  const msg = (un ? `Бөглөөгүй <b>${un}</b> хариулт байна. ` : '') +
+    `Бодолтын зураг: <b>${photoCount()}</b>.<br><br>Шалгалтыг дуусгаж илгээх үү?`;
+  modal('Шалгалт дуусгах', msg, [
+    { t: 'Болих', c: 'ghost' },
+    { t: 'Тийм, илгээх', c: 'primary', f: () => finish('OK') }
+  ]);
+}
+function countUnanswered() {
+  let n = 0;
+  EX.tf.forEach(q => { if (ANS.tf[q._id] === undefined) n++; });
+  EX.mc.forEach(q => { if (ANS.mc[q._id] === undefined) n++; });
+  if (!String(ANS.p3 || '').trim()) n++;
+  return n;
+}
+
+/* ---------------- Бодолтын зураг ---------------- */
+const PHOTOS = {};   /* түр санах ой: key -> dataURL */
+function photoCount() { return (ST && ST.photos ? ST.photos.length : 0); }
+async function addPhotos(files) {
+  const s = getSet(), msg = $('#phmsg');
+  if (!files.length) return;
+  ST.photos = ST.photos || [];
+  for (const f of files) {
+    if (ST.photos.length >= s.maxPhotos) { if (msg) msg.textContent = 'Хамгийн ихдээ ' + s.maxPhotos + ' зураг.'; break; }
+    if (msg) msg.textContent = 'Боловсруулж байна...';
+    try {
+      const img = await compressImage(f);
+      const idx = (ST.photoSeq = (ST.photoSeq || 0) + 1);
+      const k = photoKey(ST.code, idx);
+      PHOTOS[k] = img.url;
+      const saved = await IDB.put(k, img.url);
+      ST.photos.push({ k, bytes: img.bytes, w: img.w, h: img.h, saved: !!saved });
+      saveProgress();
+      if (!saved) { dlDataUrl('S.ECM201_' + ST.code + '_' + idx + '.jpg', img.url); }
+      if (msg) msg.textContent = saved ? 'Нэмэгдлээ ✓' : 'Хадгалалт боломжгүй тул зураг таны компьютерт татагдлаа — багшид илгээнэ үү.';
+    } catch (e) {
+      if (msg) msg.textContent = e.message || 'Зураг нэмэгдсэнгүй';
+      break;
+    }
+  }
+  const inp = $('#phin'); if (inp) inp.value = '';
+  renderPhotos();
+}
+function renderPhotos() {
+  const box = $('#phlist'); if (!box) return;
+  const list = (ST.photos || []);
+  box.innerHTML = '';
+  if (!list.length) { box.innerHTML = '<div class="phempty">Зураг оруулаагүй байна</div>'; return; }
+  list.forEach((p, i) => {
+    const d = el('div', 'phitem');
+    d.innerHTML = `<img alt="бодолт ${i + 1}"><div class="phmeta">${i + 1}-р зураг · ${(p.bytes / 1024).toFixed(0)} KB
+      <button class="btn ghost xs" data-rm="${i}">Устгах</button></div>`;
+    box.appendChild(d);
+    const im = d.querySelector('img');
+    const put = u => { if (u) { im.src = u; PHOTOS[p.k] = u; } };
+    if (PHOTOS[p.k]) put(PHOTOS[p.k]); else IDB.get(p.k).then(put);
+    d.querySelector('[data-rm]').onclick = () => {
+      ST.photos.splice(i, 1); IDB.del(p.k); delete PHOTOS[p.k]; saveProgress(); renderPhotos();
+    };
+  });
+}
+
+/* ---------------- Дуусгах / Lock ---------------- */
+function finish(status) {
+  stopTick();
+  const g = gradeExam(EX, ANS);
+  const used = ST.started ? Math.round((Date.now() - ST.started) / 1000) : 0;
+  const rec = {
+    ts: nowStamp(), code: EX.code, name: ST.name, school: ST.school || '', variant: EX.variant,
+    part1: g.part1, part2: g.part2, p3auto: g.p3auto, auto: g.auto,
+    m1: null, m2: null, total: g.auto,            /* m1, m2 — багш зургаар дүгнэнэ */
+    photos: (ST.photos || []).map(p => p.k), nPhoto: photoCount(),
+    switches: ST.switches, unlocks: ST.unlocks || 0, status, used, detail: g.detail
+  };
+  rec.rcode = makeResultCode(rec);
+  pushResult(rec);
+  ST.done = status !== 'LOCK';
+  ST.locked = status === 'LOCK';
+  ST.lastResult = rec;
+  if (status === 'LOCK') ST.nonce = ST.nonce || String(1000 + Math.floor(Math.random() * 9000));
+  saveProgress();
+  try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (e) {}
+  if (status === 'LOCK') screenLocked(); else screenDone(rec, false);
+  sendRec(rec);
+}
+/* Хариултыг багш руу илгээж, оюутанд төлөвийг харуулна */
+function setSendStatus(html, cls) {
+  const e = $('#sendst'); if (e) { e.className = 'sendst ' + (cls || ''); e.innerHTML = html; }
+}
+async function sendRec(rec) {
+  if (!hasApi()) {
+    setSendStatus('Энэ хуудас серверт холбогдоогүй тул хариулт зөвхөн энэ компьютерт хадгалагдав. Доорх кодыг багшид илгээнэ үү.', 'warn');
+    return;
+  }
+  markPending(rec);
+  setSendStatus('Багш руу илгээж байна…', '');
+  const res = await submitToServer(rec);
+  if (res.ok) { clearPending(rec); setSendStatus('✓ Багшид амжилттай илгээгдлээ.', 'ok'); }
+  else {
+    setSendStatus('Илгээгдсэнгүй: ' + esc(res.error || '') + ' <button id="retry" class="btn ghost sm">Дахин илгээх</button>', 'bad');
+    const rt = $('#retry'); if (rt) rt.onclick = () => sendRec(rec);
+  }
+}
+function screenDone(rec, again) {
+  SCREEN = 'done'; stopTick();
+  const s = getSet();
+  const w = el('div', 'card');
+  w.innerHTML = `
+    <div class="done"><div class="tick">✓</div>
+      <h3>Хариулт илгээгдлээ</h3>
+      <div class="t2">${esc(rec.name)} · ${esc(rec.code)} · Вариант ${rec.variant + 1}</div>
+      ${again ? '<div class="note">Та шалгалтыг аль хэдийн өгсөн байна. Дахин өгөх бол багшид хандана уу.</div>' : ''}
+      ${s.showScore ? `<div class="score"><div class="big">${rec.auto.toFixed(2)}<small>/${AUTO_MAX.toFixed(1)}</small></div>
+        <div class="sl">автоматаар дүгнэгдсэн хэсэг</div>
+        <div class="sp"><span>Хэсэг 1 · Үнэн/Худал</span><b>${rec.part1.toFixed(2)}</b>/2.00</div>
+        <div class="sp"><span>Хэсэг 2 · Сонгох тест</span><b>${rec.part2.toFixed(2)}</b>/3.00</div>
+        <div class="sp"><span>Бодлого 3.3</span><b>${rec.p3auto.toFixed(2)}</b>/1.50</div>
+        <div class="sp pend"><span>Бодлого 3.1, 3.2 — багш шалгана</span><b>?</b>/3.50</div></div>` :
+      `<div class="note">Онооны дүнг багш нэгтгэн мэдэгдэнэ.</div>`}
+      <div class="note">Бодолтын зураг: <b>${rec.nPhoto || 0}</b>. Бодлого 3.1, 3.2-ын <b>3.5 оноог</b> багш таны бодолтын зургийг хараад тавина.</div>
+      <div id="sendst" class="sendst"></div>
+      <div class="rc ${hasApi() ? 'dim2' : ''}"><div class="rcl">Нөөц хувилбар — шаардлагатай бол багшид дамжуулах код</div><div class="rcv mono">${esc(rec.rcode)}</div>
+        <button id="cp" class="btn ghost sm">Кодыг хуулах</button>
+        ${rec.nPhoto ? '<button id="dlp" class="btn ghost sm">Бодолтын зургийг татах</button>' : ''}</div>
+      <div class="meta">Цонх солилт: ${rec.switches} · Зарцуулсан хугацаа: ${fmtTime(rec.used)}</div>
+      <button id="out" class="btn ghost wide">Гарах</button></div>`;
+  mount(w);
+  $('#cp').onclick = () => { navigator.clipboard && navigator.clipboard.writeText(rec.rcode); $('#cp').textContent = 'Хуулагдлаа ✓'; };
+  if ($('#dlp')) $('#dlp').onclick = async () => {
+    for (let i = 0; i < rec.photos.length; i++) {
+      const u = PHOTOS[rec.photos[i]] || await IDB.get(rec.photos[i]);
+      if (u) dlDataUrl('S.ECM201_' + rec.code + '_' + (i + 1) + '.jpg', u);
+    }
+    $('#dlp').textContent = 'Татагдлаа ✓';
+  };
+  $('#out').onclick = () => { EX = null; ST = null; screenLogin(); };
+}
+function screenLocked() {
+  SCREEN = 'locked'; stopTick();
+  const rec = ST.lastResult || {};
+  const w = el('div', 'card');
+  w.innerHTML = `
+    <div class="done lock"><div class="tick bad">🔒</div>
+      <h3>Шалгалт хаагдлаа</h3>
+      <div class="t2">${esc(ST.name)} · ${esc(ST.code)} · Вариант ${ST.variant + 1}</div>
+      <div class="note bad">Цонх солилт ${ST.switches} удаа болсон тул шалгалт автоматаар хаагдаж, тухайн агшин хүртэлх оноо илгээгдсэн.</div>
+      <div class="score"><div class="big">${(rec.auto || 0).toFixed(2)}<small>/${AUTO_MAX.toFixed(1)}</small></div>
+        <div class="sl">автомат хэсэг · бодолтын зураг: ${rec.nPhoto || 0}</div></div>
+      <div id="sendst" class="sendst"></div>
+      <div class="rc ${hasApi() ? 'dim2' : ''}"><div class="rcl">Нөөц хувилбар — хариултын код</div><div class="rcv mono">${esc(rec.rcode || '')}</div></div>
+      <div class="unlockbox">
+        <div class="rcl">Хаалтын дугаар: <b class="mono">${esc(ST.nonce || '')}</b></div>
+        <div class="hint">Багш энэ дугаарыг хүлээн авч нээх кодыг өгнө.</div>
+        <input id="ucode" class="inp mono" placeholder="Нээх код (6 цифр)" autocomplete="off">
+        <div id="uerr" class="err"></div>
+        <button id="udo" class="btn primary wide">Нээх</button>
+        <a href="#" id="alink2" class="small">Багш эндээс нэвтэрч нээх</a>
+      </div>
+      <button id="out" class="btn ghost wide">Гарах</button></div>`;
+  mount(w);
+  $('#udo').onclick = () => {
+    if ($('#ucode').value.trim() === unlockCode(ST.code, ST.nonce)) doUnlock();
+    else $('#uerr').textContent = 'Нээх код буруу.';
+  };
+  $('#alink2').onclick = e => { e.preventDefault(); screenAdminLogin(() => doUnlock()); };
+  $('#out').onclick = () => { EX = null; ST = null; screenLogin(); };
+}
+function doUnlock() {
+  ST.locked = false; ST.done = false; ST.switches = 0; ST.nonce = null;
+  ST.unlocks = (ST.unlocks || 0) + 1;
+  const s = getSet();
+  if (!ST.endAt || ST.endAt < Date.now()) ST.endAt = Date.now() + s.minutes * 60000;
+  saveProgress();
+  if (!EX) EX = buildExam(ST.code);
+  ANS = ST.ans || { tf: {}, mc: {}, p1: {}, p2: '', p3: '' };
+  toast('Шалгалт нээгдлээ. Цонх солилтын тоолуур 0 болсон.');
+  screenExam();
+}
+
+/* ---------------- Таймер ---------------- */
+function startTick() {
+  stopTick();
+  TICK = setInterval(() => {
+    if (SCREEN !== 'exam') return;
+    const left = (ST.endAt - Date.now()) / 1000;
+    const c = $('#clock'); if (c) { c.textContent = fmtTime(left); c.classList.toggle('low', left < 300); }
+    if (left <= 0) { stopTick(); toast('Хугацаа дууслаа — хариулт илгээгдэж байна.'); finish('TIME'); }
+  }, 500);
+  const left = (ST.endAt - Date.now()) / 1000;
+  const c = $('#clock'); if (c) c.textContent = fmtTime(left);
+}
+function stopTick() { if (TICK) { clearInterval(TICK); TICK = null; } }
+
+/* ---------------- Цонх солилтын хяналт ---------------- */
+function updateSwChip() {
+  const n = $('#swn'); if (n) n.textContent = ST.switches;
+  const c = $('#swchip'); if (c) { const s = getSet(); c.classList.toggle('hot', ST.switches >= s.maxSwitch - 1); }
+}
+function bumpSwitch() {
+  if (SCREEN !== 'exam' || !ST) return;
+  if (Date.now() - UNLOAD_AT < UNLOAD_GRACE) return;
+  const now = Date.now();
+  if (now - LAST_SW < 1500) return;
+  LAST_SW = now;
+  ST.switches = (ST.switches || 0) + 1;
+  saveProgress();
+  updateSwChip();
+  const s = getSet();
+  if (ST.switches >= s.maxSwitch) { finish('LOCK'); return; }
+  modal('Сануулга ' + ST.switches + '/' + s.maxSwitch,
+    `Та шалгалтын цонхноос гарлаа. Үүнийг систем бүртгэв.<br><br><b>${s.maxSwitch} дахь удаад</b> шалгалт тухайн агшны оноогоор илгээгдэж хаагдана. Үлдсэн боломж: <b>${s.maxSwitch - ST.switches}</b>.`,
+    [{ t: 'Ойлголоо, үргэлжлүүлэх', c: 'primary' }], true);
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) bumpSwitch(); });
+window.addEventListener('blur', bumpSwitch);
+window.addEventListener('pagehide', () => { UNLOAD_AT = Date.now(); });
+window.addEventListener('pageshow', () => { UNLOAD_AT = 0; });
+window.addEventListener('focus', () => { UNLOAD_AT = 0; });
+window.addEventListener('beforeunload', e => {
+  UNLOAD_AT = Date.now();
+  if (SCREEN === 'exam') { e.preventDefault(); e.returnValue = ''; return ''; }
+});
+document.addEventListener('contextmenu', e => { if (SCREEN === 'exam') e.preventDefault(); });
+document.addEventListener('copy', e => { if (SCREEN === 'exam') e.preventDefault(); });
+document.addEventListener('keydown', e => {
+  if (SCREEN !== 'exam') return;
+  const k = e.key.toLowerCase();
+  if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'p', 's', 'u'].includes(k)) e.preventDefault();
+  if (k === 'f12') e.preventDefault();
+});
+
+/* ---------------- Админ ---------------- */
+function screenAdminLogin(after) {
+  SCREEN = 'adminlogin'; stopTick();
+  const w = el('div', 'card narrow');
+  w.innerHTML = `
+    <div class="brand"><div class="logo alt">АДМИН</div><div><div class="t1">Багшийн хэсэг</div><div class="t2">S.ECM201 Электроник</div></div></div>
+    <label class="lbl">Нэр</label><input id="au" class="inp" autocomplete="off" placeholder="M.EC21">
+    <label class="lbl">Нэвтрэх код</label><input id="ap" class="inp" type="password" autocomplete="off" placeholder="••••">
+    <div id="aerr" class="err"></div>
+    <button id="ain" class="btn primary wide">Нэвтрэх</button>
+    <div class="adminlink"><a href="#" id="back">← Шалгалт руу буцах</a></div>`;
+  mount(w);
+  const go = () => {
+    const a = getAdmin();
+    if ($('#au').value.trim() === a.user && $('#ap').value === a.pass) {
+      ADMIN_OK = true;
+      ADMIN_CRED = { u: a.user, p: a.pass };   /* сервер рүү зөвхөн энд дамжина */
+      if (after) after(); else screenAdmin();
+    } else $('#aerr').textContent = 'Нэр эсвэл код буруу.';
+  };
+  $('#ain').onclick = go;
+  $('#ap').onkeydown = e => { if (e.key === 'Enter') go(); };
+  $('#back').onclick = e => { e.preventDefault(); if (ST && ST.locked) screenLocked(); else screenLogin(); };
+  $('#au').focus();
+}
+let ADM_TAB = 'res';
+function screenAdmin() {
+  SCREEN = 'admin'; stopTick();
+  const w = el('div', 'adminwrap');
+  w.innerHTML = `
+    <div class="bar">
+      <div class="bl"><b>Багшийн хэсэг</b><span>S.ECM201 Электроник · ${STUDENTS.length} оюутан · 10 вариант</span></div>
+      <div class="br"><button class="btn ghost sm" id="logout">Гарах</button></div>
+    </div>
+    <div class="tabs">
+      ${[['res', 'Үр дүн'], ['grade', 'Бодолт шалгах'], ['unl', 'Нээх код'], ['key', 'Хариултын хуудас'], ['var', 'Вариантын хуваарилалт'], ['set', 'Тохиргоо'], ['help', 'Заавар']]
+      .map(([k, t]) => `<button class="tab ${ADM_TAB === k ? 'on' : ''}" data-t="${k}">${t}</button>`).join('')}
+    </div>
+    <div class="body" id="abody"></div>`;
+  mount(w);
+  $('#logout').onclick = () => { ADMIN_OK = false; screenLogin(); };
+  w.querySelectorAll('.tab').forEach(b => b.onclick = () => { ADM_TAB = b.dataset.t; screenAdmin(); });
+  ({ res: admRes, grade: admGrade, unl: admUnl, key: admKey, var: admVar, set: admSet, help: admHelp })[ADM_TAB]($('#abody'));
+}
+function latestByStudent() {
+  const m = {};
+  getResults().forEach(r => { const k = r.code.toUpperCase(); if (!m[k] || r.ts >= m[k].ts) m[k] = r; });
+  return m;
+}
+function admRes(b) {
+  const all = getResults(), last = latestByStudent();
+  const rows = STUDENTS.map(s => ({ s, r: last[s.c.toUpperCase()] || null }));
+  const got = rows.filter(x => x.r);
+  const done = got.length;
+  const gradedN = got.filter(x => isGraded(x.r)).length;
+  const avg = done ? r2(got.reduce((a, x) => a + recTotal(x.r), 0) / done) : 0;
+  const lockN = Object.values(last).filter(r => r.status === 'LOCK').length;
+  b.innerHTML = `
+    <div class="stats">
+      <div class="st"><span>Өгсөн</span><b>${done}</b><i>/ ${STUDENTS.length}</i></div>
+      <div class="st"><span>Бодолт шалгасан</span><b>${gradedN}</b><i>/ ${done}</i></div>
+      <div class="st"><span>Дундаж</span><b>${avg.toFixed(2)}</b><i>/ 10</i></div>
+      <div class="st"><span>Lock болсон</span><b>${lockN}</b></div>
+    </div>
+    <div class="syncbar ${hasApi() ? '' : 'off'}">
+      <div id="syncmsg">${hasApi() ? 'Сервертэй холбогдсон. "Серверээс татах" дарж оюутнуудын хариултыг авна.'
+        : 'Сервер тохируулаагүй — зөвхөн энэ браузерт өгсөн шалгалтууд харагдана. Оюутнууд линкээр өгөх бол "Тохиргоо" хэсгээс серверийн хаягийг тохируулна уу.'}</div>
+      ${hasApi() ? '<button id="sync" class="btn primary sm">Серверээс татах</button>' : ''}
+    </div>
+    <details class="fold"><summary>Хариултын кодоор гараар нэмэх (нөөц арга)</summary>
+      <div class="row">
+        <input id="rcin" class="inp mono grow" placeholder="Оюутны хариултын кодыг буулгана...">
+        <button id="rcadd" class="btn primary">Нэмэх</button>
+      </div><div id="rcmsg" class="err"></div>
+    </details>
+    <div class="row">
+      <input id="flt" class="inp grow" placeholder="Код/нэрээр хайх...">
+      <button id="ecsv" class="btn ghost">CSV татах</button>
+      <button id="exls" class="btn ghost">XLS татах</button>
+      <button id="eall" class="btn ghost">Бүх бичилт (CSV)</button>
+      <button id="wipe" class="btn danger">Үр дүнг цэвэрлэх</button>
+    </div>
+    <div class="tblwrap"><table class="grid" id="rtbl">
+      <thead><tr><th>#</th><th>Код</th><th>Нэр</th><th>Вар.</th><th>Х1<small>/2</small></th><th>Х2<small>/3</small></th><th>3.3<small>/1.5</small></th><th>Авто<small>/6.5</small></th><th>3.1<small>/2</small></th><th>3.2<small>/1.5</small></th><th>Нийт<small>/10</small></th><th>Зураг</th><th>Цонх</th><th>Төлөв</th><th></th></tr></thead>
+      <tbody></tbody></table></div>`;
+  const draw = () => {
+    const f = ($('#flt').value || '').trim().toUpperCase();
+    const tb = $('#rtbl tbody'); tb.innerHTML = '';
+    rows.filter(x => !f || x.s.c.toUpperCase().includes(f) || x.s.n.toUpperCase().includes(f)).forEach((x, i) => {
+      const r = x.r, g = isGraded(r);
+      const tr = el('tr', r ? (r.status === 'LOCK' ? 'lk' : '') : 'no');
+      tr.innerHTML = `<td>${i + 1}</td><td class="mono">${esc(x.s.c)}</td><td>${esc(x.s.n)}</td>
+        <td>${variantOf(x.s.c) + 1}</td>
+        ${r ? `<td>${r.part1.toFixed(2)}</td><td>${r.part2.toFixed(2)}</td><td>${(r.p3auto || 0).toFixed(2)}</td><td>${(r.auto || 0).toFixed(2)}</td>
+        <td>${g ? r.m1.toFixed(2) : '<span class="dim">—</span>'}</td><td>${g ? r.m2.toFixed(2) : '<span class="dim">—</span>'}</td>
+        <td><b>${recTotal(r).toFixed(2)}</b>${g ? '' : '<span class="prov">*</span>'}</td>
+        <td>${r.nPhoto ? '📷 ' + r.nPhoto : '<span class="dim">—</span>'}</td>
+        <td>${r.switches}</td><td>${stName(r.status)}</td>
+        <td><button class="btn ghost xs" data-u="${esc(x.s.c)}">Reset</button></td>`
+          : `<td colspan="10" class="dim">— өгөөгүй —</td><td><button class="btn ghost xs" data-u="${esc(x.s.c)}">Reset</button></td>`}`;
+      tb.appendChild(tr);
+    });
+    tb.querySelectorAll('[data-u]').forEach(btn => btn.onclick = () => {
+      modal('Дахин өгөх эрх', `<b>${esc(btn.dataset.u)}</b> оюутны төлөвийг цэвэрлэж дахин шалгалт өгөх эрх нээх үү? (Өмнөх оноо бичилтэд хадгалагдана)`,
+        [{ t: 'Болих', c: 'ghost' }, { t: 'Тийм', c: 'primary', f: () => { LS.del(stKey(btn.dataset.u)); toast('Нээгдлээ: ' + btn.dataset.u); screenAdmin(); } }]);
+    });
+  };
+  draw();
+  $('#flt').oninput = draw;
+  $('#rcadd').onclick = () => {
+    try {
+      const r = readResultCode($('#rcin').value);
+      r.detail = null; r.rcode = $('#rcin').value.trim(); r.used = 0; r.unlocks = 0;
+      const all2 = getResults(); all2.push(r); LS.set('results', all2);
+      $('#rcin').value = ''; toast('Нэмэгдлээ: ' + r.code + ' — авто ' + r.auto.toFixed(2)); screenAdmin();
+    } catch (e) { $('#rcmsg').textContent = e.message; }
+  };
+  if ($('#sync')) $('#sync').onclick = doSync;
+  if (hasApi() && !admRes._synced) { admRes._synced = true; doSync(true); }
+  $('#ecsv').onclick = () => exportRows(rows, 'csv');
+  $('#exls').onclick = () => exportRows(rows, 'xls');
+  $('#eall').onclick = () => exportAll();
+  $('#wipe').onclick = () => modal('Үр дүнг цэвэрлэх', 'Бүх үр дүнгийн бичилт устана. Үргэлжлүүлэх үү?',
+    [{ t: 'Болих', c: 'ghost' }, { t: 'Устгах', c: 'danger', f: () => { LS.set('results', []); toast('Цэвэрлэгдлээ'); screenAdmin(); } }]);
+}
+function doSync(quiet) {
+  const m = $('#syncmsg'), b = $('#sync');
+  if (m) m.textContent = 'Серверээс татаж байна…';
+  if (b) b.disabled = true;
+  syncResults().then(res => {
+    if (res.added || res.updated) {
+      toast('Серверээс ' + res.added + ' шинэ, ' + res.updated + ' шинэчлэгдсэн бичилт ирлээ');
+      screenAdmin();
+    } else if (m) { m.textContent = 'Шинэ бичилт алга (' + nowStamp().slice(11) + '-д шалгав).'; if (b) b.disabled = false; }
+  }).catch(e => {
+    if (m) m.innerHTML = '<b>Серверээс татаж чадсангүй:</b> ' + esc(e.message) +
+      ' — "Тохиргоо" хэсгийн хаяг, Apps Script-ийн нэвтрэх эрх (Anyone) болон админ нэр/кодыг шалгана уу.';
+    if (b) b.disabled = false;
+  });
+}
+const stName = s => ({ OK: 'Хэвийн', TIME: 'Хугацаа дуусав', LOCK: 'LOCK' }[s] || s);
+function exportRows(rows, kind) {
+  const head = ['Оюутны код', 'Овог нэр', 'Сургууль', 'Вариант', 'Хэсэг1', 'Хэсэг2', 'Бодлого3.3', 'Авто дүн',
+    'Бодлого3.1 (багш)', 'Бодлого3.2 (багш)', 'Нийт дүн', 'Бодолт шалгасан', 'Зургийн тоо', 'Цонх солилт', 'Нээлт', 'Төлөв', 'Зарцуулсан', 'Цаг'];
+  const data = rows.map(x => x.r
+    ? [x.s.c, x.s.n, x.s.s, variantOf(x.s.c) + 1, x.r.part1, x.r.part2, x.r.p3auto || 0, x.r.auto || 0,
+       isGraded(x.r) ? x.r.m1 : '', isGraded(x.r) ? x.r.m2 : '', recTotal(x.r), isGraded(x.r) ? 'тийм' : 'үгүй',
+       x.r.nPhoto || 0, x.r.switches, x.r.unlocks || 0, stName(x.r.status), fmtTime(x.r.used || 0), x.r.ts]
+    : [x.s.c, x.s.n, x.s.s, variantOf(x.s.c) + 1, '', '', '', '', '', '', '', '', '', '', '', 'өгөөгүй', '', '']);
+  const name = 'S.ECM201_shalgalt_' + nowStamp().replace(/[: ]/g, '-');
+  if (kind === 'csv') dl(name + '.csv', '﻿' + [head, ...data].map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
+  else dl(name + '.xls', xlsDoc('Шалгалт', head, data), 'application/vnd.ms-excel;charset=utf-8');
+}
+function exportAll() {
+  const head = ['Цаг', 'Код', 'Нэр', 'Вариант', 'Хэсэг1', 'Хэсэг2', 'Бодлого3.3', 'Авто дүн', 'Бодлого3.1', 'Бодлого3.2', 'Нийт', 'Зураг', 'Цонх', 'Нээлт', 'Төлөв', 'Зарцуулсан', 'Эх'];
+  const data = getResults().map(r => [r.ts, r.code, r.name, r.variant + 1, r.part1, r.part2, r.p3auto || 0, r.auto || 0,
+    isGraded(r) ? r.m1 : '', isGraded(r) ? r.m2 : '', recTotal(r), r.nPhoto || 0, r.switches, r.unlocks || 0, stName(r.status), fmtTime(r.used || 0), r.via || 'төхөөрөмж']);
+  dl('S.ECM201_buh_bichilt.csv', '﻿' + [head, ...data].map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
+}
+function xlsDoc(title, head, data) {
+  return `<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8">
+  <style>td,th{border:1px solid #999;font-family:Arial;font-size:11pt}th{background:#1b4b9a;color:#fff}</style></head><body>
+  <table><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>
+  ${data.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></body></html>`;
+}
+function dl(name, text, mime) {
+  const b = new Blob([text], { type: mime }), u = URL.createObjectURL(b), a = el('a');
+  a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 3000);
+}
+/* ---------- Бодолт шалгах (3.1 ба 3.2 — багшийн гар дүгнэлт) ---------- */
+let GRADE_I = 0;
+function setManual(code, ts, m1, m2) {
+  const all = getResults();
+  for (let i = all.length - 1; i >= 0; i--) {
+    if (all[i].code.toUpperCase() === String(code).toUpperCase() && all[i].ts === ts) {
+      all[i].m1 = m1; all[i].m2 = m2; all[i].total = recTotal(all[i]); break;
+    }
+  }
+  LS.set('results', all);
+}
+function admGrade(b) {
+  const last = latestByStudent();
+  const list = STUDENTS.map(s => last[s.c.toUpperCase()]).filter(Boolean)
+    .sort((a, b2) => a.code.localeCompare(b2.code));
+  if (!list.length) {
+    b.innerHTML = `<div class="panel"><h3>Бодолт шалгах</h3><p class="p">Одоогоор шалгалт өгсөн оюутан алга. Оюутнууд хариултаа илгээсний дараа бодолтын зураг нь энд гарна.</p></div>`;
+    return;
+  }
+  if (GRADE_I >= list.length) GRADE_I = 0;
+  const r = list[GRADE_I];
+  const v = r.variant, pr = PROB_BANK[v];
+  const vec = truthVector(pr.p1.expr, pr.p1.vars);
+  const gd = isGraded(r);
+  const ungraded = list.filter(x => !isGraded(x)).length;
+
+  b.innerHTML = `
+    <div class="row gnav">
+      <button id="gprev" class="btn ghost sm">← Өмнөх</button>
+      <select id="gsel" class="inp" style="max-width:340px">
+        ${list.map((x, i) => `<option value="${i}" ${i === GRADE_I ? 'selected' : ''}>${isGraded(x) ? '✓' : '○'} ${esc(x.code)} — ${esc(x.name)}</option>`).join('')}
+      </select>
+      <button id="gnext" class="btn ghost sm">Дараах →</button>
+      <span class="hint">${GRADE_I + 1} / ${list.length} · шалгаагүй: <b>${ungraded}</b></span>
+      <button id="gsheet" class="btn ghost sm">Бүх бодолтыг нэг файлаар татах</button>
+    </div>
+    <div class="gwrap">
+      <div class="panel gphoto">
+        <h3>${esc(r.name)} <span class="pill">Вариант ${v + 1}</span></h3>
+        <div class="p">${esc(r.code)} · ${esc(r.ts)} · цонх солилт ${r.switches} · ${stName(r.status)}</div>
+        <div id="gimgs" class="gimgs"><div class="phempty">Зураг ачаалж байна...</div></div>
+      </div>
+      <div class="panel gkey">
+        <h4>3.1 — Үнэний хүснэгт <span class="ka y">2.0 оноо</span></h4>
+        <div class="fx small">F = ${prettyExpr(pr.p1.expr)}</div>
+        <table class="tt small"><thead><tr>${pr.p1.vars.map(x => `<th>${x}</th>`).join('')}<th>F</th></tr></thead><tbody>
+          ${truthRows(pr.p1.vars).map((env, i) => `<tr>${pr.p1.vars.map(x => `<td>${env[x]}</td>`).join('')}<td><b>${vec[i]}</b></td></tr>`).join('')}
+        </tbody></table>
+        <div class="row tight"><span class="hint">Оноо:</span>
+          ${[0, 0.5, 1, 1.5, 2].map(x => `<button class="btn ghost xs qs" data-t="1" data-v="${x}">${x.toFixed(1)}</button>`).join('')}
+          <input id="gm1" class="inp num sm3" type="number" min="0" max="2" step="0.25" value="${gd ? r.m1 : ''}" placeholder="0–2">
+        </div>
+
+        <h4>3.2 — Хураангуйлах <span class="ka y">1.5 оноо</span></h4>
+        <div class="fx small">F = ${prettyExpr(pr.p2.expr)}</div>
+        <div class="p">Зөв хариулт: <span class="ka y">${prettyExpr(P2_SHOW[v])}</span> (${pr.p2.target} гишүүн)</div>
+        <div class="row tight">
+          <input id="gchk" class="inp mono grow" placeholder="Оюутны бичсэнийг энд буулгаж шалгах...">
+          <button id="gchkb" class="btn ghost sm">Шалгах</button>
+        </div>
+        <div id="gchkout" class="hint"></div>
+        <div class="row tight"><span class="hint">Оноо:</span>
+          ${[0, 0.5, 0.75, 1, 1.5].map(x => `<button class="btn ghost xs qs" data-t="2" data-v="${x}">${x.toFixed(2)}</button>`).join('')}
+          <input id="gm2" class="inp num sm3" type="number" min="0" max="1.5" step="0.25" value="${gd ? r.m2 : ''}" placeholder="0–1.5">
+        </div>
+
+        <div class="gsum">
+          <div class="sp"><span>Авто (Х1 + Х2 + 3.3)</span><b>${(r.auto || 0).toFixed(2)}</b>/6.50</div>
+          <div class="sp"><span>Багшийн оноо (3.1 + 3.2)</span><b id="gman">${gd ? (r.m1 + r.m2).toFixed(2) : '—'}</b>/3.50</div>
+          <div class="sp tot"><span>Нийт</span><b id="gtot">${recTotal(r).toFixed(2)}</b>/10.00</div>
+        </div>
+        <button id="gsave" class="btn primary wide">Хадгалж, дараагийн шалгаагүй рүү</button>
+        <div class="hint">3.3-ын тоон хариултыг програм аль хэдийн дүгнэсэн (${(r.p3auto || 0).toFixed(2)} / 1.50).</div>
+      </div>
+    </div>`;
+
+  /* зургууд */
+  (async () => {
+    const box = $('#gimgs'); if (!box) return;
+    const keys = r.photos && r.photos.length ? r.photos : [];
+    const srv = r.imgIds || [];
+    box.innerHTML = '';
+    if (!keys.length && srv.length) {
+      box.innerHTML = '<div class="phempty">Серверээс зураг татаж байна…</div>';
+      const got = [];
+      for (const id of srv) { try { const u = await serverImage(id); if (u) got.push(u); } catch (e) {} }
+      box.innerHTML = '';
+      if (got.length) { got.forEach(u => addGImg(box, u, 'srv', r.code)); return; }
+      box.innerHTML = '<div class="phempty">Серверээс зураг татагдсангүй. Интернэт болон админ нэр/кодоо шалгана уу.</div>';
+      return;
+    }
+    if (!keys.length) {
+      box.innerHTML = `<div class="phempty">Энэ оюутан зураг оруулаагүй, эсвэл өөр төхөөрөмжөөс илгээсэн байна.
+        <br><br><label class="btn ghost sm" for="gfile">Зургийг файлаас нээх</label>
+        <input id="gfile" type="file" accept="image/*" multiple hidden></div>`;
+      $('#gfile').onchange = async e => {
+        box.innerHTML = '';
+        for (const f of Array.from(e.target.files || [])) {
+          try { const im = await compressImage(f); addGImg(box, im.url); } catch (x) {}
+        }
+      };
+      return;
+    }
+    for (const k of keys) {
+      const u = PHOTOS[k] || await IDB.get(k);
+      if (u) { PHOTOS[k] = u; addGImg(box, u, k, r.code); }
+    }
+    if (!box.children.length) box.innerHTML = '<div class="phempty">Зураг олдсонгүй (өөр компьютер дээр хадгалагдсан байж болно).</div>';
+  })();
+
+  const upd = () => {
+    const a = parseFloat($('#gm1').value), c = parseFloat($('#gm2').value);
+    const okA = !isNaN(a), okC = !isNaN(c);
+    $('#gman').textContent = (okA && okC) ? (a + c).toFixed(2) : '—';
+    $('#gtot').textContent = r2((r.auto || 0) + (okA ? a : 0) + (okC ? c : 0)).toFixed(2);
+  };
+  $('#gm1').oninput = $('#gm2').oninput = upd;
+  b.querySelectorAll('.qs').forEach(x => x.onclick = () => {
+    $(x.dataset.t === '1' ? '#gm1' : '#gm2').value = x.dataset.v; upd();
+  });
+  $('#gchkb').onclick = () => {
+    const res = gradeP2({ p2: { expr: pr.p2.expr, target: pr.p2.target } }, $('#gchk').value);
+    $('#gchkout').innerHTML = res.pts === W_P2 ? '<span class="ka y">Зөв бөгөөд хураангуй — 1.50</span>'
+      : res.pts > 0 ? '<span class="ka y">' + esc(res.note) + ' — санал болгох оноо ' + res.pts.toFixed(2) + '</span>'
+      : '<span class="ka n">' + esc(res.note) + '</span>';
+  };
+  $('#gsel').onchange = e => { GRADE_I = +e.target.value; screenAdmin(); };
+  $('#gprev').onclick = () => { GRADE_I = (GRADE_I - 1 + list.length) % list.length; screenAdmin(); };
+  $('#gnext').onclick = () => { GRADE_I = (GRADE_I + 1) % list.length; screenAdmin(); };
+  $('#gsheet').onclick = () => buildSolutionSheet(list);
+  $('#gsave').onclick = async () => {
+    const a0 = parseFloat($('#gm1').value), c0 = parseFloat($('#gm2').value);
+    if (isNaN(a0) || isNaN(c0)) return toast('3.1 ба 3.2-ын оноог хоёуланг нь оруулна уу');
+    const a = Math.min(W_P1, Math.max(0, a0)), c = Math.min(W_P2, Math.max(0, c0));
+    setManual(r.code, r.ts, a, c);
+    const sv = await saveGradeToServer(r, a, c);
+    toast(r.code + ' — нийт ' + r2((r.auto || 0) + a + c).toFixed(2) + (hasApi() ? (sv.ok ? ' · серверт хадгалагдлаа' : ' · СЕРВЕРТ ХАДГАЛАГДСАНГҮЙ') : ''));
+    const nxt = list.findIndex((x, i) => i > GRADE_I && !isGraded(x));
+    GRADE_I = nxt >= 0 ? nxt : (list.findIndex(x => !isGraded(x) && x.code !== r.code) >= 0 ? list.findIndex(x => !isGraded(x) && x.code !== r.code) : GRADE_I);
+    screenAdmin();
+  };
+}
+function addGImg(box, url, key, code) {
+  const d = el('div', 'gimg');
+  d.innerHTML = `<img src="${url}" alt="бодолт">
+    <div class="gimgbar"><button class="btn ghost xs" data-z>Томруулах</button>${key ? '<button class="btn ghost xs" data-d>Татах</button>' : ''}</div>`;
+  box.appendChild(d);
+  d.querySelector('[data-z]').onclick = () => {
+    const bk = el('div', 'modalback imgview', `<img src="${url}">`);
+    bk.onclick = () => bk.remove();
+    document.body.appendChild(bk);
+  };
+  if (key) d.querySelector('[data-d]').onclick = () => dlDataUrl('S.ECM201_' + code + '.jpg', url);
+}
+/* Бүх бодолтыг нэг HTML файл болгож татах (хэвлэх/PDF болгоход тохиромжтой) */
+async function buildSolutionSheet(list) {
+  toast('Зургуудыг цуглуулж байна...');
+  const parts = [];
+  for (const r of list) {
+    const imgs = [];
+    for (const k of (r.photos || [])) { const u = PHOTOS[k] || await IDB.get(k); if (u) imgs.push(u); }
+    parts.push(`<section><h2>${esc(r.name)} — ${esc(r.code)} · Вариант ${r.variant + 1}</h2>
+      <p>Авто: ${(r.auto || 0).toFixed(2)}/6.50 · Бодолт: ${isGraded(r) ? (r.m1 + r.m2).toFixed(2) : '—'}/3.50 · Нийт: ${recTotal(r).toFixed(2)}/10 · ${esc(r.ts)}</p>
+      ${imgs.length ? imgs.map(u => `<img src="${u}">`).join('') : '<p class="no">Зураг байхгүй</p>'}</section>`);
+  }
+  const html = `<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><title>S.ECM201 — бодолтууд</title>
+  <style>body{font-family:Arial,sans-serif;margin:24px;color:#14181f}
+  section{page-break-after:always;border-bottom:2px solid #12418c;padding-bottom:18px;margin-bottom:18px}
+  h1{color:#12418c}h2{color:#12418c;font-size:17px;margin:0 0 4px}p{color:#5d6878;font-size:13px;margin:0 0 10px}
+  img{max-width:100%;border:1px solid #ccc;border-radius:6px;margin-bottom:10px}.no{color:#c22f2f}</style></head><body>
+  <h1>S.ECM201 Электроник — Хэсэг 3-ын бодолтууд</h1><p>${nowStamp()} · ${list.length} оюутан</p>${parts.join('')}</body></html>`;
+  dl('S.ECM201_bodoltuud.html', html, 'text/html;charset=utf-8');
+  toast('Татагдлаа — браузераар нээж хэвлэх/PDF болгож болно');
+}
+
+function admUnl(b) {
+  b.innerHTML = `<div class="panel">
+    <h3>Хаагдсан шалгалтыг нээх код</h3>
+    <p class="p">Оюутны дэлгэцэнд гарсан <b>хаалтын дугаарыг</b> (4 цифр) болон <b>оюутны кодыг</b> оруулбал нээх код гарна. Кодыг оюутанд уншуулж өгнө.</p>
+    <div class="row"><input id="uc" class="inp mono grow" placeholder="Оюутны код"><input id="un" class="inp mono" placeholder="Хаалтын дугаар" style="max-width:180px"><button id="ug" class="btn primary">Код гаргах</button></div>
+    <div id="uout" class="bigcode"></div>
+    <div class="hint">Эсвэл оюутны компьютер дээр "Багш эндээс нэвтэрч нээх" холбоосоор админ нэрээ оруулж шууд нээж болно.</div>
+  </div>`;
+  $('#ug').onclick = () => {
+    const c = $('#uc').value.trim().toUpperCase(), n = $('#un').value.trim();
+    if (!c || !n) return ($('#uout').textContent = '—');
+    $('#uout').innerHTML = `<span class="mono">${unlockCode(c, n)}</span>`;
+  };
+}
+let KEYV = 0;
+function admKey(b) {
+  const mk = v => {
+    const tf = TF_BANK.map((blk, i) => blk[v]);
+    const mc = MC_BANK.map((blk, i) => blk[v]);
+    const pr = PROB_BANK[v];
+    const vec = truthVector(pr.p1.expr, pr.p1.vars);
+    return `<div class="panel">
+      <h3>Вариант ${v + 1} — хариултын хуудас</h3>
+      <h4>Хэсэг 1 · Үнэн/Худал (5 × 0.4)</h4>
+      <ol class="keylist">${tf.map(q => `<li>${esc(q.q)}<div class="ka ${q.a ? 'y' : 'n'}">${q.a ? 'ҮНЭН' : 'ХУДАЛ'} — <i>${esc(q.e)}</i></div></li>`).join('')}</ol>
+      <h4>Хэсэг 2 · Сонгох тест (5 × 0.6)</h4>
+      <ol class="keylist">${mc.map(q => `<li>${esc(q.q)}<div class="ka y">${esc(q.o[q.a])}</div><div class="ke"><i>${esc(q.e)}</i></div></li>`).join('')}</ol>
+      <h4>Хэсэг 3 · Бодлого (5.0) — 3.1, 3.2-ыг багш бодолтын зургаар дүгнэнэ</h4>
+      <div class="keyp"><b>3.1 (2.0)</b> F = ${prettyExpr(pr.p1.expr)}
+        <table class="tt small"><thead><tr>${pr.p1.vars.map(x => `<th>${x}</th>`).join('')}<th>F</th></tr></thead><tbody>
+        ${truthRows(pr.p1.vars).map((env, i) => `<tr>${pr.p1.vars.map(x => `<td>${env[x]}</td>`).join('')}<td><b>${vec[i]}</b></td></tr>`).join('')}
+        </tbody></table></div>
+      <div class="keyp"><b>3.2 (1.5)</b> F = ${prettyExpr(pr.p2.expr)} → <span class="ka y">${prettyExpr(P2_SHOW[v])}</span>
+        <div class="hint">Санал болгох хуваарилалт: бүрэн зөв ба ${pr.p2.target} гишүүн → 1.50; тэнцүү боловч хураангуйлаагүй → 0.75; бодолтын алхам зөв эхэлсэн → 0.50.</div></div>
+      <div class="keyp"><b>3.3 (1.5)</b> ${esc(pr.p3.q)} → <span class="ka y">${pr.p3.a} ${esc(pr.p3.unit)}</span><div class="hint">${esc(pr.p3.e)}</div></div>
+    </div>`;
+  };
+  b.innerHTML = `<div class="row">${Array.from({ length: 10 }, (_, i) => `<button class="btn ${KEYV === i ? 'primary' : 'ghost'} sm" data-v="${i}">В${i + 1}</button>`).join('')}
+    <button id="prn" class="btn ghost sm">Хэвлэх</button></div><div id="kb">${mk(KEYV)}</div>`;
+  b.querySelectorAll('[data-v]').forEach(x => x.onclick = () => { KEYV = +x.dataset.v; screenAdmin(); });
+  $('#prn').onclick = () => window.print();
+}
+function admVar(b) {
+  const g = Array.from({ length: 10 }, () => []);
+  STUDENTS.forEach(s => g[variantOf(s.c)].push(s));
+  b.innerHTML = `<div class="panel"><h3>Вариантын хуваарилалт</h3>
+    <p class="p">Оюутан өөрийн кодоор нэвтрэхэд доорх вариант тогтмол ноогдоно (хуудас сэргээхэд өөрчлөгдөхгүй). Асуулт болон сонголтын дараалал оюутан тус бүрт өөр байна.</p>
+    <div class="vargrid">${g.map((arr, i) => `<div class="vcard"><div class="vh">Вариант ${i + 1}<span>${arr.length}</span></div>
+      <ul>${arr.map(s => `<li><span class="mono">${esc(s.c)}</span> ${esc(s.n)}</li>`).join('')}</ul></div>`).join('')}</div></div>`;
+}
+function admSet(b) {
+  const s = getSet(), a = getAdmin();
+  const baked = (typeof API === 'string' ? API : '').trim();
+  const over = String(LS.get('api', '')).trim();
+  b.innerHTML = `<div class="panel"><h3>Сервер (оюутнуудын хариулт энд цугларна)</h3>
+    <p class="p">Файлын хамгийн эхний мөрөнд бичигдсэн хаяг: ${baked
+      ? '<span class="ka y mono">' + esc(baked) + '</span>'
+      : '<span class="ka n">бичигдээгүй</span> — GitHub Pages дээр тавихын өмнө заавал бичнэ'}</p>
+    <div class="row">
+      <input id="s_api" class="inp mono grow" value="${esc(over)}" placeholder="https://script.google.com/macros/s/.../exec">
+      <button id="s_apisave" class="btn ghost">Хадгалах</button>
+      <button id="s_ping" class="btn primary">Холболт шалгах</button>
+    </div>
+    <div id="pingout" class="hint"></div>
+    <div class="hint">Энэ талбар зөвхөн <b>таны браузерт</b> хадгалагдана — шалгахад л хэрэглэнэ. Оюутнуудад ажиллуулахын тулд хаягаа файлын эхний мөрний <span class="mono">const API = "…"</span> хэсэгт бичиж GitHub-д байршуулна.</div>
+  </div>
+  <div class="panel"><h3>Шалгалтын тохиргоо</h3>
+    <div class="frm">
+      <label>Хугацаа (минут)<input id="s_min" class="inp" type="number" min="5" max="180" value="${s.minutes}"></label>
+      <label>Цонх солилтын хязгаар (ийм тоонд хүрэхэд lock)<input id="s_sw" class="inp" type="number" min="2" max="20" value="${s.maxSwitch}"></label>
+      <label class="chk"><input id="s_un" type="checkbox" ${s.allowUnlisted ? 'checked' : ''}> Нэрсийн санд байхгүй кодыг нэвтрүүлэх</label>
+      <label class="chk"><input id="s_sc" type="checkbox" ${s.showScore ? 'checked' : ''}> Илгээсний дараа оюутанд авто оноог харуулах</label>
+      <label class="chk"><input id="s_np" type="checkbox" ${s.needPhoto ? 'checked' : ''}> Бодолтын зургийг заавал шаардах</label>
+      <label>Нэг оюутны оруулах зургийн дээд тоо<input id="s_mp" class="inp" type="number" min="1" max="6" value="${s.maxPhotos}"></label>
+      <label class="chk"><input id="s_sp" type="checkbox" ${s.sendPhoto ? 'checked' : ''}> Бодолтын зургийг сервер рүү илгээх</label>
+      <hr>
+      <label>Админ нэр<input id="a_u" class="inp" value="${esc(a.user)}"></label>
+      <label>Админ код<input id="a_p" class="inp" value="${esc(a.pass)}"></label>
+    </div>
+    <button id="sv" class="btn primary">Хадгалах</button>
+    <div class="hint">Тохиргоо тухайн браузерт хадгалагдана. Оюутны компьютер дээр үндсэн тохиргоо (${DEF_SET.minutes} мин, ${DEF_SET.maxSwitch} солилт) хэрэглэгдэнэ.</div></div>`;
+  $('#s_apisave').onclick = () => { LS.set('api', $('#s_api').value.trim()); toast('Хадгаллаа'); screenAdmin(); };
+  $('#s_ping').onclick = () => {
+    const u = $('#s_api').value.trim() || baked;
+    const o = $('#pingout');
+    if (!u) return (o.innerHTML = '<span class="ka n">Хаяг хоосон байна</span>');
+    o.textContent = 'Шалгаж байна…';
+    LS.set('api', $('#s_api').value.trim());
+    apiGet({ action: 'ping' }, 20000)
+      .then(j => { o.innerHTML = '<span class="ka y">✓ Сервер хариулж байна</span> ' + esc(j.t || ''); })
+      .catch(e => { o.innerHTML = '<span class="ka n">✗ ' + esc(e.message) + '</span>'; });
+  };
+  $('#sv').onclick = () => {
+    setSet({
+      minutes: Math.max(5, +$('#s_min').value || 40), maxSwitch: Math.max(2, +$('#s_sw').value || 4),
+      allowUnlisted: $('#s_un').checked, showScore: $('#s_sc').checked,
+      needPhoto: $('#s_np').checked, maxPhotos: Math.min(6, Math.max(1, +$('#s_mp').value || 3)), sendPhoto: $('#s_sp').checked
+    });
+    LS.set('admin', { user: $('#a_u').value.trim() || DEF_ADMIN.user, pass: $('#a_p').value || DEF_ADMIN.pass });
+    toast('Хадгаллаа');
+  };
+}
+function admHelp(b) {
+  b.innerHTML = `<div class="panel"><h3>Хэрэглэх заавар</h3>
+  <h4>1. Нэг удаагийн бэлтгэл — сервер холбох</h4>
+  <p class="p"><b>Яагаад хэрэгтэй вэ:</b> GitHub Pages бол статик хостинг. Оюутан бүрийн хариулт зөвхөн <b>тэдний</b> браузерт үлддэг тул та өөрийн компьютероос харах боломжгүй. Дунд нь жижиг сервер хэрэгтэй — Google Apps Script үүнийг үнэгүй гүйцэтгэнэ, өгөгдөл таны Drive дээр үлдэнэ.</p>
+  <ol class="p">
+    <li>Google Drive дээр шинэ <b>Google Sheet</b> үүсгэнэ (нэр: S.ECM201 шалгалт).</li>
+    <li>Тэр Sheet дээрээ <b>Extensions → Apps Script</b> нээнэ.</li>
+    <li>Байгаа кодыг бүгдийг нь устгаад доорх кодыг бүтнээр нь хуулж тавина. Эхний хоёр мөрний админ нэр/кодыг энэ хуудасныхтай <b>яг адилхан</b> болгоно.</li>
+    <li><b>Deploy → New deployment → ⚙ → Web app</b>; <i>Execute as:</i> <b>Me</b>, <i>Who has access:</i> <b>Anyone</b> → Deploy. Эхний удаад зөвшөөрөл (Authorize) өгнө.</li>
+    <li>Гарсан <b>Web app URL</b>-ыг хуулна (…/exec гэж төгсөнө).</li>
+    <li>Энэ HTML файлыг Notepad/VS Code-оор нээж, хамгийн эхний <span class="mono">const API = ""</span> мөрөнд тэр хаягаа тавина.</li>
+    <li>"Тохиргоо" хэсэгт мөн хаягаа тавиад <b>Холболт шалгах</b> дарж ✓ гарахыг баталгаажуулна.</li>
+  </ol>
+  <h4>2. GitHub Pages дээр байршуулах</h4>
+  <ol class="p">
+    <li>GitHub дээр шинэ <b>Public</b> repository үүсгэнэ (жишээ: <span class="mono">secm201-shalgalt</span>).</li>
+    <li>Файлаа <b>index.html</b> нэртэйгээр upload хийнэ (Add file → Upload files → Commit).</li>
+    <li><b>Settings → Pages</b> → Source: <i>Deploy from a branch</i>, Branch: <b>main / (root)</b> → Save.</li>
+    <li>1–2 минутын дараа линк идэвхжинэ: <span class="mono">https://&lt;нэр&gt;.github.io/&lt;repo&gt;/</span></li>
+    <li>Энэ линкийг оюутнуудад өгнө. Утас, компьютер аль алинаас нээгдэнэ.</li>
+  </ol>
+  <p class="p"><b>Анхаарах нь:</b> линк нийтэд нээлттэй тул хуудасны эх кодоос 74 оюутны нэр, кодыг харж болно. Хэрэв энэ тохиромжгүй бол надад хэлээрэй — нэрсийг серверт нуух хувилбар хийж болно. Мөн шалгалт дууссаны дараа GitHub Pages-ийг унтраах эсвэл repo-г Private болгож болно.</p>
+  <h4>3. Шалгалтын өдөр</h4>
+  <ol class="p">
+    <li>Оюутан линкээ нээж өөрийн кодоо оруулахад 10 вариантаас нэг нь тогтмол ноогдоно.</li>
+    <li>Дуусгахад хариулт болон бодолтын зураг шууд сервер рүү илгээгдэж, "✓ Багшид амжилттай илгээгдлээ" гэж харагдана.</li>
+    <li>Та энэ линкийг нээж админаар нэвтрэхэд "Үр дүн" хэсэгт бүгд цугларсан байна. "Серверээс татах" дарж шинэчилнэ.</li>
+    <li>"Бодолт шалгах" хэсэгт зургуудыг хараад 3.1, 3.2-ын оноог тавина.</li>
+    <li>Эцэст нь <b>CSV</b> эсвэл <b>XLS</b>-ээр татаж авна.</li>
+  </ol>
+  <p class="p">Хэрэв интернэт тасарч илгээгдэхгүй бол оюутанд "Дахин илгээх" товч гарна. Ямар ч тохиолдолд <b>хариултын код</b> нөөцөөр үлдэх тул багш "Хариултын кодоор гараар нэмэх" хэсэгт буулгаж бүртгэж болно (зураг нь тусдаа очно).</p>
+  <h4>4. Хэсэг 3 — гар бодолт ба зураг</h4>
+  <p class="p">Оюутан 3.1 (үнэний хүснэгт) ба 3.2 (хураангуйлах) бодлогыг <b>цаасан дээр гараар</b> бодож, зургийг шалгалтын хуудсанд оруулна. 3.3-ын тоон хариултыг шууд бичих бөгөөд програм автоматаар дүгнэнэ.</p>
+  <ul class="p">
+    <li><b>Авто оноо:</b> Хэсэг 1 (2.0) + Хэсэг 2 (3.0) + 3.3 (1.5) = <b>6.5</b></li>
+    <li><b>Багшийн оноо:</b> 3.1 (2.0) + 3.2 (1.5) = <b>3.5</b> — "Бодолт шалгах" хэсэгт тавина</li>
+  </ul>
+  <p class="p">"Бодолт шалгах" хэсэгт зүүн талд оюутны зураг, баруун талд тухайн вариантын зөв хариулт зэрэгцэн харагдана. Оноогоо товчоор эсвэл гараар оруулаад "Хадгалж, дараагийн шалгаагүй рүү" дарж үргэлжлүүлнэ. 3.2-т оюутны бичсэнийг хуулж "Шалгах" дарвал програм тэнцүү эсэхийг шалгаж санал болгох оноо хэлнэ.</p>
+  <p class="p">Зургууд тухайн браузерын IndexedDB санд хадгалагдана (хэдэн ГБ багтана). "Бүх бодолтыг нэг файлаар татах" дарвал бүх оюутны зургийг нэг HTML файлд цуглуулж өгнө — браузераар нээж хэвлэх буюу PDF болгож архивлаж болно.</p>
+  <h4>5. Сервергүй (офлайн) горим</h4>
+  <p class="p">Серверийн хаяг тавиагүй бол систем хуучнаараа ажиллана: файлыг оюутнуудад дамжуулж, нэг компьютероор дараалан авч болно. Үр дүн болон зураг тухайн браузерт хуримтлагдана. Оюутан өөрийн төхөөрөмжөөс өгсөн бол "Бодолтын зургийг татах" дарж зургаа, "Кодыг хуулах" дарж хариултын кодоо багшид дамжуулна. Цаасаар нь шууд хураах бол "Бодолтын зургийг заавал шаардах"-ыг унтраана.</p>
+  <h4>6. Lock ба нээх</h4>
+  <p class="p">Цонх солилт тохируулсан хязгаарт (үндсэн ${DEF_SET.maxSwitch}) хүрэхэд тухайн агшин хүртэлх оноо бүртгэгдэж шалгалт хаагдана. Нээх хоёр арга:</p>
+  <ul class="p"><li><b>Нээх код:</b> оюутны дэлгэцэнд гарсан 4 цифрийг "Нээх код" хэсэгт оруулж 6 цифрийн кодыг гаргаж оюутанд уншуулна.</li>
+  <li><b>Шууд:</b> оюутны компьютер дээр "Багш эндээс нэвтэрч нээх" дарж админ нэр/кодыг оруулна.</li></ul>
+  <p class="p">Нээсний дараа цонх солилтын тоолуур 0 болж, өмнөх хариултууд хадгалагдан үргэлжилнэ.</p>
+  <h4>7. Серверийн код (Google Apps Script)</h4>
+  <p class="p">Sheet → Extensions → Apps Script → бүх кодыг устгаад доорхыг хуулж тавина. Эхний хоёр мөрийг энэ хуудасны админ нэр/кодтой адил болгоно. Бодолтын зураг Drive дээрх <b>S.ECM201 bodolt</b> хавтсанд, оноо нь Sheet-ийн <b>results</b> хуудсанд хадгалагдана.</p>
+  <pre class="code">var ADMIN_USER = 'M.EC21';
+var ADMIN_PASS = '0211';
+var FOLDER_NAME = 'S.ECM201 bodolt';
+var HEAD = ['ts','code','name','school','variant','part1','part2','p3auto','auto',
+            'm1','m2','total','nPhoto','imgIds','switches','unlocks','status','used','rcode'];
+
+function doGet(e)  { return out(route(e.parameter || {})); }
+function doPost(e) {
+  var d; try { d = JSON.parse(e.postData.contents); } catch (err) { d = e.parameter || {}; }
+  return out(route(d));
+}
+function out(o) {
+  return ContentService.createTextOutput(JSON.stringify(o))
+         .setMimeType(ContentService.MimeType.JSON);
+}
+function sh_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName('results');
+  if (!sh) {
+    sh = ss.insertSheet('results');
+    sh.appendRow(HEAD);
+    sh.getRange('A:A').setNumberFormat('@');   // цагийг текстээр хадгална
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+function ts_(v) {
+  if (v instanceof Date)
+    return Utilities.formatDate(v, Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm:ss');
+  return String(v);
+}
+function admin_(d) { return String(d.u) === ADMIN_USER &amp;&amp; String(d.p) === ADMIN_PASS; }
+
+function route(d) {
+  var a = d.action;
+  if (a === 'ping')    return { ok: true, t: new Date().toString() };
+  if (a === 'submit')  return submit_(d);
+  if (!admin_(d))      return { ok: false, error: 'Админ нэр/код буруу' };
+  if (a === 'results') return { ok: true, rows: all_() };
+  if (a === 'grade')   return grade_(d);
+  if (a === 'img')     return img_(d.id);
+  return { ok: false, error: 'Үйлдэл танигдсангүй' };
+}
+function submit_(d) {
+  var lock = LockService.getScriptLock();
+  try { lock.waitLock(25000); } catch (e) { return { ok: false, error: 'Сервер завгүй' }; }
+  try {
+    var ids = [];
+    if (d.images &amp;&amp; d.images.length) {
+      var it = DriveApp.getFoldersByName(FOLDER_NAME);
+      var fo = it.hasNext() ? it.next() : DriveApp.createFolder(FOLDER_NAME);
+      for (var i = 0; i &lt; d.images.length; i++) {
+        var b64 = String(d.images[i]).split(',')[1];
+        if (!b64) continue;
+        var bl = Utilities.newBlob(Utilities.base64Decode(b64), 'image/jpeg',
+                   d.code + '_' + (i + 1) + '_' + Date.now() + '.jpg');
+        ids.push(fo.createFile(bl).getId());
+      }
+    }
+    sh_().appendRow([d.ts, d.code, d.name, d.school, d.variant, d.part1, d.part2,
+                     d.p3auto, d.auto, '', '', d.auto, d.nPhoto, ids.join(','),
+                     d.switches, d.unlocks, d.status, d.used, d.rcode]);
+    return { ok: true, images: ids.length };
+  } finally { lock.releaseLock(); }
+}
+function all_() {
+  var sh = sh_(), n = sh.getLastRow();
+  if (n &lt; 2) return [];
+  var v = sh.getRange(2, 1, n - 1, HEAD.length).getValues(), res = [];
+  for (var i = 0; i &lt; v.length; i++) {
+    var r = {};
+    for (var j = 0; j &lt; HEAD.length; j++) r[HEAD[j]] = v[i][j];
+    r.ts = ts_(r.ts);
+    r.m1 = (r.m1 === '' ? null : Number(r.m1));
+    r.m2 = (r.m2 === '' ? null : Number(r.m2));
+    r.imgIds = r.imgIds ? String(r.imgIds).split(',') : [];
+    r.via = 'сервер';
+    res.push(r);
+  }
+  return res;
+}
+function grade_(d) {
+  var sh = sh_(), n = sh.getLastRow();
+  if (n &lt; 2) return { ok: false, error: 'Бичилт алга' };
+  var v = sh.getRange(2, 1, n - 1, HEAD.length).getValues();
+  for (var i = 0; i &lt; v.length; i++) {
+    if (String(v[i][1]) === String(d.code) &amp;&amp; ts_(v[i][0]) === String(d.ts)) {
+      sh.getRange(i + 2, 10).setValue(Number(d.m1));
+      sh.getRange(i + 2, 11).setValue(Number(d.m2));
+      sh.getRange(i + 2, 12).setValue(Number(v[i][8]) + Number(d.m1) + Number(d.m2));
+      return { ok: true };
+    }
+  }
+  return { ok: false, error: 'Бичилт олдсонгүй' };
+}
+function img_(id) {
+  try {
+    var f = DriveApp.getFileById(id);
+    return { ok: true, data: 'data:image/jpeg;base64,' +
+             Utilities.base64Encode(f.getBlob().getBytes()) };
+  } catch (e) { return { ok: false, error: 'Зураг олдсонгүй' }; }
+}</pre>
+  <p class="p">Кодыг өөрчилсөн бол <b>Deploy → Manage deployments → ✏️ → Version: New version → Deploy</b> дарж шинэчилнэ. Шинэ deployment үүсгэвэл хаяг өөрчлөгдөж, файлаа дахин засах шаардлагатай болохыг анхаарна уу.</p>
+  <h4>8. Онооны бүтэц</h4>
+  <table class="grid"><thead><tr><th>Хэсэг</th><th>Агуулга</th><th>Хэн дүгнэх</th><th>Оноо</th></tr></thead><tbody>
+    <tr><td>1</td><td>Үнэн/Худал · 5 асуулт</td><td>Програм</td><td>5 × 0.4 = 2.0</td></tr>
+    <tr><td>2</td><td>Сонгох тест · 5 асуулт</td><td>Програм</td><td>5 × 0.6 = 3.0</td></tr>
+    <tr><td>3.1</td><td>Үнэний хүснэгт — цаасан дээр гараар</td><td><b>Багш</b> (зургаар)</td><td>2.0</td></tr>
+    <tr><td>3.2</td><td>Хураангуйлах — цаасан дээр гараар</td><td><b>Багш</b> (зургаар)</td><td>1.5</td></tr>
+    <tr><td>3.3</td><td>Тоон бодлого — хариултыг бичнэ</td><td>Програм</td><td>1.5</td></tr>
+    <tr class="tot"><td colspan="2">Нийт</td><td>Авто 6.5 + Багш 3.5</td><td>10.0</td></tr></tbody></table>
+  <h4>9. 3.2-ыг шалгах туслах</h4>
+  <p class="p">"Бодолт шалгах" хэсгийн шалгах мөрөнд оюутны бичсэн илэрхийллийг буулгавал програм үнэний хүснэгтээр эх функцтэй тэнцүү эсэхийг шалгаж санал болгох оноо хэлнэ. Эцсийн шийдвэрийг багш гаргана. Тэмдэглэгээ: <b>*</b> эсвэл зэрэгцүүлж бичих = AND, <b>+</b> = OR, <b>'</b> эсвэл <b>!</b> = NOT, <b>^</b> = XOR.</p>
+  </div>`;
+}
+
+/* ---------------- Модал / toast / mount ---------------- */
+function modal(title, html, btns, noClose) {
+  const back = el('div', 'modalback');
+  const m = el('div', 'modal', `<h4>${title}</h4><div class="mb">${html}</div><div class="mf"></div>`);
+  const f = m.querySelector('.mf');
+  (btns || [{ t: 'OK', c: 'primary' }]).forEach(b => {
+    const x = el('button', 'btn ' + (b.c || 'ghost'), b.t);
+    x.onclick = () => { back.remove(); if (b.f) b.f(); };
+    f.appendChild(x);
+  });
+  back.appendChild(m);
+  if (!noClose) back.onclick = e => { if (e.target === back) back.remove(); };
+  document.body.appendChild(back);
+}
+function toast(msg) {
+  const t = el('div', 'toast', esc(msg));
+  document.body.appendChild(t);
+  setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 400); }, 2600);
+}
+function mount(node) { const a = $('#app'); a.innerHTML = ''; a.appendChild(node); window.scrollTo(0, 0); }
+
+/* ---------------- Старт ---------------- */
+window.addEventListener('DOMContentLoaded', () => {
+  screenLogin();
+  /* Өмнө илгээгдэж амжаагүй хариулт байвал чимээгүй дахин илгээнэ */
+  setTimeout(() => { flushPending().catch(() => {}); }, 1500);
+});
+
+</script>
+</body>
+</html>
